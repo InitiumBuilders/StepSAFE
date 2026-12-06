@@ -1341,13 +1341,15 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
     (GuidesView). Before, guides showed source names only. Live as dpl_BSSXU2Br2w9vE4dv8jBjc8YizBaj (6f1eb0a).
   - NOT RUN: gate.sh, the probes and mirror.sh. They need a local npm install. cisa.gov refused both fetch and
     browser, so KEV and BOD 22-01 are cited through cisagov/kev-data and the DBIR, with no BOD timelines.
-- Start here (next session, rewritten 2026-11-25 after part eight shipped). Part six is released (v2026.11.25.4);
-  parts seven and eight are live and main holds them. Next, strongest first:
-  1. The gate for parts seven and eight, queued in the browser lock. On green, while production still serves
-     923c43cc12fb: `bash scripts/mirror.sh --release --gate <log>` from main. If the session that queued it ended, serve main's dist
-     (`node scripts/serve-dist.mjs <port>`) and run `bash scripts/gate/gate.sh <log> http://localhost:<port>`
-     through the lock. Never rebuild the worktree a ticket serves until it has run; a newer build ships only after
-     the ticket is pointed at it.
+- Start here (next session, rewritten 2026-12-06). The last release is v2026.11.25.4 (parts one to six). Since then
+  parts seven and eight (2026-11-25), The Front Door (2026-12-02) and the linked guide sources (6f1eb0a) are live
+  and have never been gated. Checked 2026-12-06: production (unitium-safe-kuzmlflvy) is main's build, e134c0557463,
+  101 of 101 files the same; the public copy is synced (0c88f4e). The ticket queued for parts seven and eight left
+  no result; the build it named is no longer live. Next, strongest first:
+  1. Gate what is live: from main, `node scripts/serve-dist.mjs <port>`, then through the lock `bash
+     scripts/gate/gate.sh <log> http://localhost:<port>`. On green, while production still serves e134c0557463:
+     `bash scripts/mirror.sh --release --gate <log>` from main. The worktree C:\Users\Initi\stepsafe-glossary14 is
+     done and can go (remove its node_modules junction with `cmd /c rmdir` first, then `git worktree remove`).
   2. The 41 entries still unreached. Part eight placed the 28 whose Steps teach them; for the rest the nearest core
      Step does not (3-2-1-1-0, Address Poisoning, Assume Breach, Base Rate Fallacy, Forward Secrecy, PKCE, SSVC,
      TOCTOU, VEX and others). Each needs a Step or guide that teaches it, or stays reachable only from the glossary
