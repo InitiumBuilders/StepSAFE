@@ -28,7 +28,7 @@ export const LEARN: Record<string, string[]> = {
   'dns-signin': ['ch-identity-p1-s3', 'sg-passkey-rollout-playbook'],
   'dns-watch': ['sg-domain-defense', 'ch-detection-ads-document'],
   'cert-watch': ['sg-domain-defense'],
-  'strong-signin': ['ch-identity-p1-s3', 'sg-passkey-rollout-playbook', 'tr-ledgerline', 'sg-front-door'],
+  'strong-signin': ['ch-identity-p1-s3', 'sg-passkey-rollout-playbook', 'tr-ledgerline'],
   'code-host': ['ch-identity-p1-s5', 'sg-passkey-rollout-playbook'],
   community: ['ch-identity-p1-s2', 'sg-identity-attack-drillbook'],
   'few-admins': ['ch-identity-p2-s6', 'tr-ledgerline'],

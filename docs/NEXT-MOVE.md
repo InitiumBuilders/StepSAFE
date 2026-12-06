@@ -1341,15 +1341,22 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
     (GuidesView). Before, guides showed source names only. Live as dpl_BSSXU2Br2w9vE4dv8jBjc8YizBaj (6f1eb0a).
   - NOT RUN: gate.sh, the probes and mirror.sh. They need a local npm install. cisa.gov refused both fetch and
     browser, so KEV and BOD 22-01 are cited through cisagov/kev-data and the DBIR, with no BOD timelines.
-- Start here (next session, rewritten 2026-12-06). The last release is v2026.11.25.4 (parts one to six). Since then
-  parts seven and eight (2026-11-25), The Front Door (2026-12-02) and the linked guide sources (6f1eb0a) are live
-  and have never been gated. Checked 2026-12-06: production (unitium-safe-kuzmlflvy) is main's build, e134c0557463,
-  101 of 101 files the same; the public copy is synced (0c88f4e). The ticket queued for parts seven and eight left
-  no result; the build it named is no longer live. Next, strongest first:
-  1. Gate what is live: from main, `node scripts/serve-dist.mjs <port>`, then through the lock `bash
-     scripts/gate/gate.sh <log> http://localhost:<port>`. On green, while production still serves e134c0557463:
-     `bash scripts/mirror.sh --release --gate <log>` from main. The worktree C:\Users\Initi\stepsafe-glossary14 is
-     done and can go (remove its node_modules junction with `cmd /c rmdir` first, then `git worktree remove`).
+- 2026-12-06, 17:53 CST: the probes run on the live build found two faults the 2 December ship left, both now fixed
+  and live (c6fb74d; production unitium-safe-egumuhou8, build 3b5855dea4e0, digest 8ef6564fd8cf1e77, 101 of 101 the
+  same as dist). probe-pitch: the pitch still counted 60 guides and 1,702 cards; regenerated to 61 and 1,703.
+  probe-check: strong-signin named four lessons and the loop allows three; The Front Door came off it and stays a
+  lesson for updates. probe-sources now lists the guide's ten sources (linked 51 to 61). The glossary14 worktree is
+  removed. Pane: production runs the new script and the welcome page shows The Front Door; no console errors.
+- Start here (next session, rewritten 2026-12-06 after the probe fixes). The last release is v2026.11.25.4 (parts one
+  to six). Live since and never gated: parts seven and eight (2026-11-25), The Front Door (2026-12-02), the linked
+  guide sources (6f1eb0a) and the probe fixes (c6fb74d). Next, strongest first:
+  1. The gate, queued 2026-12-06 17:50 (5th in line). Its ticket, waiter log and gate log are in the kit, which the
+     scratchpad cleaning cannot touch: C:\Users\Initi\stepsafe-glossary-kit\release\gate1206-ticket.sh,
+     lock-gate1206.log, gate-3b5855dea4e0.log. It gates the frozen worktree C:\Users\Initi\stepsafe-gate1206
+     (detached at c6fb74d, build 3b5855dea4e0) served on port 5217. On green, while production still serves
+     3b5855dea4e0: `bash scripts/mirror.sh --release --gate <that log>` from main. If the session ended first, serve
+     that worktree's dist on 5217 and run the ticket script through the lock. Never rebuild stepsafe-gate1206 before
+     the gate runs; a newer build ships only after the ticket is pointed at it.
   2. The 41 entries still unreached. Part eight placed the 28 whose Steps teach them; for the rest the nearest core
      Step does not (3-2-1-1-0, Address Poisoning, Assume Breach, Base Rate Fallacy, Forward Secrecy, PKCE, SSVC,
      TOCTOU, VEX and others). Each needs a Step or guide that teaches it, or stays reachable only from the glossary

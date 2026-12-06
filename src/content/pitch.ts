@@ -166,7 +166,7 @@ export const PITCH = {
   ]
  },
  "guides": {
-  "count": 60,
+  "count": 61,
   "terms": 1102
  },
  "modux": {
@@ -704,11 +704,11 @@ export const PITCH = {
   ]
  },
  "study": {
-  "cards": 1702,
+  "cards": 1703,
   "kinds": {
    "term": 1102,
    "model": 96,
-   "guide": 60,
+   "guide": 61,
    "step": 352,
    "threat": 62,
    "stack": 13,
