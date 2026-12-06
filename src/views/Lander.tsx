@@ -22,7 +22,7 @@ import '../styles/lander.css';
 
 const LanderLive = lazy(() => import('../components/lander/LanderLive'));
 /** where a door on this page leads: a page of the Praxis, or Claros by name */
-export type Go = 'home' | 'chapters' | 'practice' | 'modux' | 'guides' | 'study' | 'steps' | 'unit' | 'profile' | 'next' | 'seva' | 'settings' | 'claros' | 'dasha';
+export type Go = 'home' | 'chapters' | 'practice' | 'modux' | 'guides' | 'study' | 'steps' | 'unit' | 'profile' | 'next' | 'seva' | 'settings' | 'claros' | 'dasha' | 'front-door';
 
 const n = (x: number) => x.toLocaleString('en-US');
 
@@ -256,6 +256,7 @@ export default function Lander({ onBegin, entered }: { onBegin: (go?: Go) => voi
         <section className="lx-sec lx-scene">
           <Statement className="xl lx-st-do" lines={['Do. It.', 'Right.']} delays={[0, 0.6, 1.35]} />
           <i className="lx-scene-point" aria-hidden />
+          <div className="lx-doors center" data-reveal><Door go={onBegin} to="front-door">Close the front door</Door></div>
         </section>
 
         {/* ============ CLAROS.SI ============ */}

@@ -31,6 +31,8 @@ export const GUIDE_SPINE: Record<string, CsfFn> = {
   'sg-working-a-wicked-problem': 'GV', 'sg-the-model-written-down': 'GV',
   /* the Launch shelf, written 2026-11-08 */
   'sg-domain-defense': 'PR', 'sg-verify-new-people': 'PR', 'sg-never-ask-line': 'PR', 'sg-coming-back': 'RC',
+  /* the front door, written 2026-12-02 */
+  'sg-front-door': 'PR',
 };
 
 export const SPINE: Record<string, { fn: CsfFn; also?: CsfFn }> = {

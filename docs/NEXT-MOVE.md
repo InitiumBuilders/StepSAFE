@@ -1330,6 +1330,17 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
   - NOT RUN YET: the gate for parts seven and eight. The ticket queued at 13:30 (10th of 11 at 14:15) reads
     scratchpad g13-target.txt, which names /c/Users/Initi/stepsafe-glossary14, 923c43cc12fb and port 5216; the
     worktree serves its dist there.
+- 2026-12-02: The Front Door shipped (sg-front-door), a playbook guide on how breaches start and what closes
+  each way in, with ten sources read that day (Verizon DBIR 2026, Google M-Trends 2026, CISA's phishing-resistant
+  MFA fact sheet, cisagov/kev-data, the NSA edge-device release, MITRE ATT&CK T1190, T1133, T1078, T1566). The
+  welcome page has one new door under "Do. It. Right." that routes to #/guide/sg-front-door.
+  - It claims no prevented share: the first three doors started 60% of traced breaches, and it says no study
+    measures what a control prevents.
+  - Built and checked by Vercel (preview, then production) and in the cloud browser.
+  - Same day: every StepGuide's Sources list now links each source with an https address and shows its checked date
+    (GuidesView). Before, guides showed source names only. Live as dpl_BSSXU2Br2w9vE4dv8jBjc8YizBaj (6f1eb0a).
+  - NOT RUN: gate.sh, the probes and mirror.sh. They need a local npm install. cisa.gov refused both fetch and
+    browser, so KEV and BOD 22-01 are cited through cisagov/kev-data and the DBIR, with no BOD timelines.
 - Start here (next session, rewritten 2026-11-25 after part eight shipped). Part six is released (v2026.11.25.4);
   parts seven and eight are live and main holds them. Next, strongest first:
   1. The gate for parts seven and eight, queued in the browser lock. On green, while production still serves

@@ -808,6 +808,7 @@ export const OUTLINE: { chapters: Chapter[]; outlier: Chapter | null; awards: Aw
     {"id":"sg-verify-new-people","title":"Who Is Joining: Checking A New Person Before They Get Access","domain":"Identity","kind":"checklist","statement":"","summary":"","minutes":9,"mode":"both","blocks":[],"sources":[]},
     {"id":"sg-never-ask-line","title":"The Line You Publish: We Will Never Ask For Your Seed Phrase","domain":"Blockchain Security","kind":"playbook","statement":"","summary":"","minutes":8,"mode":"both","blocks":[],"sources":[]},
     {"id":"sg-coming-back","title":"Coming Back: Restore, Verify, Then Return","domain":"Incident Command","kind":"playbook","statement":"","summary":"","minutes":12,"mode":"both","blocks":[],"sources":[]},
+    {"id":"sg-front-door","title":"The Front Door: How Breaches Start, And What Closes Each Way In","domain":"Initial Access","kind":"playbook","statement":"","summary":"","minutes":12,"mode":"both","blocks":[],"sources":[]},
     {"id":"sg-the-model-written-down","title":"The Model, Written Down","domain":"Systems","kind":"model","statement":"","summary":"","minutes":14,"mode":"both","blocks":[],"sources":[]},
   ],
   sims: [

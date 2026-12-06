@@ -96,8 +96,11 @@ export function GuidesView() {
             <div className="reveal-body stack-sm">
               {g.sources.map((src, i) => (
                 <div className="blk-callout" key={i}>
-                  <strong>{src.label}</strong>
-                  <p className="sec" style={{ margin: '6px 0 0' }}>{src.note}</p>
+                  {/* a source names where its claim was read, so it opens there when the guide kept the address */}
+                  <strong>{src.url && src.url.startsWith('https://')
+                    ? <a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a>
+                    : src.label}</strong>
+                  <p className="sec" style={{ margin: '6px 0 0' }}>{src.note}{src.checked ? ' Checked ' + src.checked + '.' : ''}</p>
                 </div>
               ))}
             </div>

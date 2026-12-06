@@ -55,7 +55,7 @@ export const GUIDE_SUBJECT: Record<string, SubjectId> = {
   'Identity': 'identity', 'Cryptography': 'keys', 'Secrets Management': 'keys', 'Data Security': 'keys',
   'Design Security': 'software', 'Vulnerability Management': 'software',
   'Incident Response': 'detect', 'Detection Engineering': 'detect', 'Threat Hunting': 'detect', 'Incident Command': 'detect',
-  'Domains and DNS': 'resilience', 'Blockchain Security': 'chain', 'Decentralized Infrastructure': 'decentral',
+  'Domains and DNS': 'resilience', 'Initial Access': 'resilience', 'Blockchain Security': 'chain', 'Decentralized Infrastructure': 'decentral',
   'AI Security': 'ai', 'AI Governance': 'ai',
 };
 

@@ -241,5 +241,73 @@ export const GUIDES_LAUNCH: Guide[] = [
       { label: "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cyber Risk Management, April 2025", note: "Check restored assets for indicators of compromise and remediate root causes before production use; verify the restoration before a system goes back online.", url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf", checked: "2026-11-08" },
       { label: "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems", note: "The reconstitution phase: validation data testing, validation functionality testing, and notifying users when normal operations return.", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf", checked: "2026-11-08" }
     ]
+  },
+  {
+    id: "sg-front-door",
+    title: "The Front Door: How Breaches Start, And What Closes Each Way In",
+    domain: "Initial Access",
+    kind: "playbook",
+    statement: "Most breaches come in through a few doors, and each door has a known control you can check.",
+    summary:
+      "The ways in that the two largest public breach studies counted most often, each tied to its MITRE ATT&CK technique, the control that closes it, and how to confirm the control holds. Read from Verizon's 2026 Data Breach Investigations Report and Mandiant's M-Trends 2026, with CISA, NSA and MITRE for the controls. A small team can finish the first pass in a week.",
+    minutes: 12,
+    mode: "both",
+    blocks: [
+      {
+        kind: "prose",
+        title: "What the counts say",
+        body:
+          "Verizon's 2026 Data Breach Investigations Report read more than 22,000 confirmed breaches from November 2024 to October 2025. Among the breaches where it could see how an outside attacker got in (it leaves out mistakes and insider misuse), exploiting a vulnerability started 31%, phishing 16%, credential abuse 13% and pretexting 6%. Mandiant's M-Trends 2026, drawn from its own investigations in 2025, put exploits first for the sixth year running at 32%, with voice phishing second at 11%. The two studies count different cases in different ways, and they agree on the order: a known flaw in a system that faces the internet, then a person talked or tricked into giving access, then a password someone else already holds."
+      },
+      {
+        kind: "prose",
+        title: "What this guide does not claim",
+        body:
+          "Verizon's first three doors together started 60% of the breaches it could trace. That is a share of how breaches began. It is not a measure of what any control prevents: no public study counts the breaches a given control would have stopped, so this guide gives no such number. Closing a door makes the cheapest way in expensive. A determined attacker tries the next one, which is why the last day of the week below prepares for the day one gets through."
+      },
+      {
+        kind: "table",
+        title: "Each door, its control, and how to know it holds",
+        headers: ["The way in", "ATT&CK", "The control", "How to know it holds"],
+        rows: [
+          ["A known flaw in a system that faces the internet: a VPN, firewall, mail server or web app", "T1190 Exploit Public-Facing Application", "Fix what is on CISA's Known Exploited Vulnerabilities catalog first, starting with what the internet can reach", "Every catalog entry on an internet-facing system is fixed or taken offline, with the date it was"],
+          ["Remote access left open: remote desktop, VPN or an admin panel on the internet", "T1133 External Remote Services", "Remove what nobody needs. Put the rest behind single sign-on and phishing-resistant MFA", "A scan of your own addresses from outside finds no management interface you did not list"],
+          ["A stolen or guessed password", "T1078 Valid Accounts", "Passkeys or security keys on every account that reaches email, code, money or admin rights, with no text-message fallback for admins", "No admin account can sign in with a password and a texted code alone"],
+          ["A phishing email or link", "T1566 Phishing", "The same sign-in, because most phishing is after a sign-in. Filter attachments and links, and give people one click to report", "A test message is reported within minutes, and a reported link is blocked for everyone"],
+          ["A call to the help desk from someone posing as an employee", "T1566.004 Spearphishing Voice", "No password or MFA reset on a caller's word. Call back a number already on file, or verify in person or on video", "A test call asking for an MFA reset is refused and reported"]
+        ]
+      },
+      {
+        kind: "numbered",
+        title: "The first week, in order",
+        items: [
+          "Day one: list every system the internet can reach, with an owner for each: domains, address ranges, VPNs, firewalls, mail, admin panels and cloud consoles. Mandiant recommends discovery scans because the system nobody catalogued is the one an attacker finds first.",
+          "Day two: match that list against the Known Exploited Vulnerabilities catalog, which CISA publishes as data on GitHub, and fix or take offline every match. Verizon found organizations fully fixed only 26% of these vulnerabilities in 2025, with a median of 43 days to full resolution. Mandiant estimates that exploitation now starts, on average, seven days before a patch exists. Days matter.",
+          "Day three: turn off remote access nobody uses. For what stays, follow the seven edge device strategies NSA, CISA and their partners published in February 2025: know the edge, buy devices secure by design, apply hardening and patches, use strong authentication, disable features and ports you do not need, secure the management interfaces, and centralize monitoring.",
+          "Day four: move administrators, email and code hosting to phishing-resistant MFA. CISA calls FIDO and WebAuthn the only widely available phishing-resistant form, and says codes by text message or voice call should be a last resort. Where a system cannot do it yet, turn on number matching for push prompts.",
+          "Day five: write the help desk rule. No password or MFA reset on a phone call alone. Verify by calling back a number already on record or with a second person, and log every reset. Mandiant reports financially motivated groups calling help desks while posing as employees, and asks teams to watch for unauthorized MFA reset requests.",
+          "Day six: send the logs from edge devices, identity and remote access to one place, and keep them. Mandiant advises keeping them well past the usual 90 days, and administrative logs for at least a year. Its median intrusion in 2025 went 14 days before anyone found it, and some went far longer.",
+          "Day seven: restore something real from a backup that sits outside your main sign-in directory. Verizon found ransomware in 48% of breaches. Mandiant advises separating backups from the corporate directory and keeping them on storage that cannot be changed."
+        ]
+      },
+      {
+        kind: "callout",
+        title: "Done means",
+        body:
+          "Every system the internet can reach is on a list with an owner. No catalog entry is open on any of them. No remote access is open that nobody named. Every admin and email account signs in with a passkey or a security key. The help desk refuses a reset by phone alone. Edge and identity logs are kept for a year, and a backup was restored this month. Answer the strong sign-in and updates statements of the checks again when all seven hold."
+      }
+    ],
+    sources: [
+      { label: "Verizon: 2026 Data Breach Investigations Report", note: "Known initial access vectors in breaches other than error and misuse (n=19,905): exploitation 31%, phishing 16%, credential abuse 13%, pretexting 6%; 26% of KEV vulnerabilities fully remediated with a 43 day median; ransomware in 48% of breaches. Period November 2024 to October 2025.", url: "https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf", checked: "2026-12-02" },
+      { label: "Google Cloud: M-Trends 2026, data, insights and strategies from the frontlines", note: "Exploits the most common initial infection vector for the sixth year at 32%, voice phishing second at 11%, email phishing 6%; mean time to exploit about seven days before a patch; longer log retention and backups decoupled from the directory.", url: "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026", checked: "2026-12-02" },
+      { label: "Mandiant: M-Trends 2026 Executive Edition", note: "Help desks targeted by voice phishing, unauthorized MFA reset requests, discovery scans for uncatalogued systems, and administrative logs kept for at least a year.", url: "https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf", checked: "2026-12-02" },
+      { label: "CISA: Implementing Phishing-Resistant MFA (October 2022)", note: "FIDO and WebAuthn as the only widely available phishing-resistant form, PKI as a less available one, number matching for push, and text or voice codes as a last resort.", url: "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf", checked: "2026-12-02" },
+      { label: "CISA: Known Exploited Vulnerabilities catalog data", note: "CISA's own repository of the catalog as CSV and JSON, updated shortly after the catalog at cisa.gov.", url: "https://github.com/cisagov/kev-data", checked: "2026-12-02" },
+      { label: "NSA: Joint publications focus on mitigation strategies for edge devices (February 2025)", note: "The seven strategies of the executive guidance, from knowing the edge to centralized monitoring.", url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4052657/joint-publications-focus-on-mitigation-strategies-for-edge-devices/", checked: "2026-12-02" },
+      { label: "MITRE ATT&CK: T1190 Exploit Public-Facing Application", note: "Initial access through a weakness in an internet-facing system; mitigations include updating software and vulnerability scanning.", url: "https://attack.mitre.org/techniques/T1190/", checked: "2026-12-02" },
+      { label: "MITRE ATT&CK: T1133 External Remote Services", note: "Initial access and persistence through remote services; mitigations include removing the feature and multi-factor authentication.", url: "https://attack.mitre.org/techniques/T1133/", checked: "2026-12-02" },
+      { label: "MITRE ATT&CK: T1078 Valid Accounts", note: "Existing accounts' credentials used to get in; mitigations include multi-factor authentication and privileged account management.", url: "https://attack.mitre.org/techniques/T1078/", checked: "2026-12-02" },
+      { label: "MITRE ATT&CK: T1566 Phishing", note: "Sub-techniques for attachment, link, service and voice (T1566.004).", url: "https://attack.mitre.org/techniques/T1566/", checked: "2026-12-02" }
+    ]
   }
 ];

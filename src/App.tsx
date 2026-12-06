@@ -112,6 +112,8 @@ export function App({ arrived }: { arrived?: string } = {}) {
   const goTo = (go: string) => {
     if (go === 'claros') { d({ t: 'mind', mind: 'claros' }); d({ t: 'route', view: 'seva' }); return; }
     if (go === 'dasha') { d({ t: 'mind', mind: 'dasha' }); d({ t: 'route', view: 'seva' }); return; }
+    /* the welcome page's one door into a single guide: how breaches start, and what closes each way in */
+    if (go === 'front-door') { d({ t: 'route', view: 'guides', id: 'sg-front-door' }); return; }
     if (go === 'seva') d({ t: 'mind', mind: 'seva' });
     d({ t: 'route', view: go as ViewKey });
   };
