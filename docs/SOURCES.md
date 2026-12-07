@@ -6,7 +6,7 @@ Every research note, source line and piece of evidence in StepSAFE :: The Praxis
 |---|---|---|---|---|---|---|
 | award | 728 | 21 | 0 | 0 | 0 | 0 |
 | chapter | 227 | 5 | 0 | 0 | 0 | 0 |
-| guide | 350 | 29 | 0 | 0 | 0 | 0 |
+| guide | 352 | 31 | 0 | 0 | 0 | 0 |
 | model | 377 | 6 | 0 | 0 | 0 | 0 |
 
 ## Flagged, to read first
@@ -263,6 +263,7 @@ Every research note, source line and piece of evidence in StepSAFE :: The Praxis
 - sg-vuln-triage-model · **CVSS v4.0 specification (FIRST)**: Read the Threat and Environmental metric groups specifically. Most organisations use only Base, which the specification explicitly says was never intended to be used alone for prioritisation.
 - sg-vuln-triage-model · **Cyentia Institute and Kenna Security, Prioritization to Prediction (volumes 1-9)**: The empirical work that established remediation capacity as a hard constraint — most organisations close only a minority of open findings in a given month. Volume 5 on remediation capacity is the one to read first.
 - sg-vuln-triage-model · **OWASP Top 10:2025, A03 Software Supply Chain Failures**: The 2025 revision promoted supply chain to third place and broadened it well beyond vulnerable components. Useful framing when arguing that dependency triage is not the whole of supply chain security.
+- sg-vuln-triage-model · **CISA, Stakeholder-Specific Vulnerability Categorization (SSVC)**: CISA's own decision tree, built with the Software Engineering Institute in 2019, and the four decisions it ends in: Track, Track*, Attend and Act. ([source](https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc), read 2026-12-06)
 - sg-fair-quantification-model · **The Open Group, Risk Taxonomy (O-RT) Version 3.0 and Risk Analysis (O-RA)**: The normative FAIR standard. The taxonomy diagram in O-RT is the single page to pin above your desk; everything else in a FAIR argument reduces to which node you are debating.
 - sg-fair-quantification-model · **Jack Freund and Jack Jones, Measuring and Managing Information Risk: A FAIR Approach**: The book that makes the ontology usable. Chapters on the six forms of loss are what stop teams from counting only incident response cost.
 - sg-fair-quantification-model · **Douglas Hubbard and Richard Seiersen, How to Measure Anything in Cybersecurity Risk (2nd ed., 2023)**: The calibration training method and the argument against ordinal scales. If you read one thing before running a session, make it the calibration chapter.
@@ -300,6 +301,7 @@ Every research note, source line and piece of evidence in StepSAFE :: The Praxis
 - sg-pqc-migration-field-note · **NSA, Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)**: If you sell to or operate for national security systems, this sets earlier and harder dates than the civilian guidance. Read the FAQ for the by-algorithm timelines.
 - sg-pqc-migration-field-note · **IETF, hybrid key exchange in TLS 1.3 and the X25519MLKEM768 group**: The specific construction now widely deployed by major browsers and content delivery networks. The security argument for hybrids — no weaker than the stronger component — is what makes this safe to deploy before the dust settles.
 - sg-pqc-migration-field-note · **UK NCSC and BSI guidance on quantum key distribution and PQC migration timelines**: Both national authorities have published position papers declining to recommend QKD as a general enterprise control. Useful when a vendor is in the room.
+- sg-pqc-migration-field-note · **KyberSlash: division timings depending on secrets in Kyber software**: Various Kyber libraries divided a secret numerator by a public denominator, and the time a division takes varies with its inputs, so they leaked secret information through timing. The demos show it is sometimes exploitable. ([source](https://kyberslash.cr.yp.to/), read 2026-12-06)
 - sg-identity-attack-drillbook · **Mandiant M-Trends 2026**: Voice phishing at 11 percent of initial infection vectors, second overall; OAuth token and session cookie harvesting; third-party SaaS compromise as a pivot to downstream customers. The data behind drills 1, 2, and 4.
 - sg-identity-attack-drillbook · **MITRE ATT&CK, T1078.004 Cloud Accounts, T1528 Steal Application Access Token, T1550.001 Application Access Token, T1556.007 Hybrid Identity**: The technique pages now carry Detection Strategies and named analytics — for example DET0546 on abused cloud accounts, with analytics covering impossible-geolocation sign-ins and out-of-scope API calls. Use them as the specification for the detections in the closing checklist.
 - sg-identity-attack-drillbook · **CISA, Scattered Spider joint advisory (AA23-320A) and subsequent updates**: Help desk social engineering, SIM swapping, MFA fatigue, and AiTM phishing kits, documented against organisations that had already deployed MFA. Drill 2 is taken directly from this pattern.

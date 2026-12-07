@@ -27,7 +27,7 @@ export const GUIDES: Guide[] = [
           "Does resolving this require a second team? If yes, declare. Cross-team coordination without a named commander is the most reliable way to lose an hour.",
           "Is it visible to customers, partners, or the public? If yes, declare — because the communications clock has already started whether you acknowledge it or not.",
           "Has an hour of concentrated analysis failed to explain it? If yes, declare. Unexplained is a severity input, not a reason to wait.",
-          "Security-specific trigger: is there any evidence of an interactive human adversary — hands-on-keyboard, credential use from unfamiliar infrastructure, defence evasion? Declare immediately and skip the ladder. Automated malware tolerates deliberation; a live operator does not.",
+          "Security-specific trigger: is there any evidence of an interactive human adversary — hands-on-keyboard, credential use from unfamiliar infrastructure, defence evasion? Declare immediately and skip the ladder. Automated malware tolerates deliberation; a live operator does not, because their breakout time to a second host is the clock your containment has to beat.",
           "Security-specific trigger: has any identity system, backup system, or code-signing/build system been touched? These are the three that turn a contained incident into an existential one. Declare at the highest severity you can defend and lower it later.",
           "Downgrading is free. Announce it as a decision, in the channel, with a reason. The cost of a false declaration is one hour of eight people's attention. The cost of a late declaration is measured in days of dwell time."
         ]
@@ -672,7 +672,7 @@ export const GUIDES: Guide[] = [
       {
         kind: "prose",
         title: "What the review is for, stated so the room agrees",
-        body: "The purpose is to change the system so that the next competent person in the same situation, with the same information, makes a better decision — or is not put in that situation at all. It is not to determine what went wrong, because that framing pulls toward a single cause and a single owner. It is to understand how the work actually happens, which is nearly always different from how it is documented. If the output is training reminders and be more careful, the review has failed. Every finding must terminate in a change to a system, a default, an interface, a piece of documentation someone will actually read, or an explicit decision to accept the condition."
+        body: "The purpose is to change the system so that the next competent person in the same situation, with the same information, makes a better decision — or is not put in that situation at all. It is not to determine what went wrong, because that framing pulls toward a single cause and a single owner. It is to understand how the work actually happens, which is nearly always different from how it is documented. Erik Hollnagel's name for this view is Safety-II: the everyday adjustments that make the work succeed are the same ones that let it fail, so study why it usually goes right. If the output is training reminders and be more careful, the review has failed. Every finding must terminate in a change to a system, a default, an interface, a piece of documentation someone will actually read, or an explicit decision to accept the condition."
       },
       {
         kind: "callout",
@@ -802,7 +802,7 @@ export const GUIDES: Guide[] = [
           ["Named review trigger", "Catches change between annual reviews", "The system becomes internet-facing in month four and the acceptance silently no longer describes reality"],
           ["Quantified exposure with a stated basis", "Makes acceptances comparable and prioritisable across the portfolio", "You cannot answer which of our 60 accepted risks matters most, so none of them get funded"],
           ["Compensating controls limited to those that exist", "Prevents the memo from describing an aspirational architecture", "The memo lists a control that was never deployed, and it is now a written misstatement in an audit file"],
-          ["Path to closure with a cost", "Turns the acceptance into a budget request with a queue position", "Acceptances become a landfill instead of a backlog"],
+          ["Path to closure with a cost", "Turns the acceptance into a budget request with a queue position", "Acceptances become a landfill instead of a backlog, and the security debt under them is never priced"],
           ["Counsel confirmation on obligations", "Catches the acceptance that contradicts a customer commitment or a filing", "You accept a risk that your own contract or 10-K says you have addressed"],
           ["Security signature scoped to accuracy", "Lets you sign an accurate memo you disagree with", "Security refuses to sign, the memo goes unsigned, and the risk is taken anyway with no record at all"]
         ]
@@ -824,7 +824,7 @@ export const GUIDES: Guide[] = [
       {
         kind: "callout",
         title: "The expiry mechanic that actually works",
-        body: "Expiry dates fail because nothing happens when they pass. Fix it with two mechanisms. First, put every acceptance's expiry into the same calendar system that governs financial approvals, so the reminder arrives to the accepting officer rather than to you — the person who accepted should feel the renewal, not the person who documented it. Second, make renewal cost something: the memo must be re-quantified and re-signed, not extended. An acceptance that renews by default is not an acceptance; it is a policy nobody wrote down. When you inherit a register full of expired acceptances, do not attempt to close them all. Sort by exposure, take the top ten to the accepting officers, and let the rest expire into a single portfolio memo that says these forty are being retired without individual review because their aggregate exposure is below threshold, signed by you."
+        body: "Expiry dates fail because nothing happens when they pass. Fix it with two mechanisms. First, put every acceptance's expiry into the same calendar system that governs financial approvals, so the reminder arrives to the accepting officer rather than to you — the person who accepted should feel the renewal, not the person who documented it. Second, make renewal cost something: the memo must be re-quantified and re-signed, not extended. An acceptance that renews by default is not an acceptance; it is a policy nobody wrote down. A run of default renewals is what drift into failure looks like on paper: each one made sense, and the margin went anyway. When you inherit a register full of expired acceptances, do not attempt to close them all. Sort by exposure, take the top ten to the accepting officers, and let the rest expire into a single portfolio memo that says these forty are being retired without individual review because their aggregate exposure is below threshold, signed by you."
       },
       {
         kind: "list",
@@ -1187,11 +1187,11 @@ export const GUIDES: Guide[] = [
         items: [
           "A revenue-bearing system has been restored from backup, end to end, in the last ninety days, and the elapsed time was recorded",
           "Backup infrastructure authenticates from a separate identity domain, so compromise of your primary directory does not compromise the backups",
-          "At least one backup copy is immutable or offline, and someone has verified the immutability setting rather than the vendor's marketing",
+          "At least one backup copy is immutable or offline, and someone has verified the immutability setting rather than the vendor's marketing. This and the timed restore above are the last two digits of the 3-2-1-1-0 backup rule: one copy offline or immutable, and zero errors in a tested restore",
           "The restore runbook does not depend on any system that would be unavailable in the scenario it addresses — check specifically for the password vault, the wiki, and single sign-on",
           "You know the actual restore throughput in terabytes per hour from a measurement, not from a datasheet",
           "There is a documented clean-build path for a domain controller and for your CI/CD system, and it has been walked through this year",
-          "Someone can state, from memory or a single document, the recovery time for the top five revenue-bearing systems"
+          "Someone can state, from memory or a single document, the recovery time for the top five revenue-bearing systems. Which five they are comes from a business impact analysis, and if there is none, that is the first finding"
         ]
       },
       {
@@ -1473,7 +1473,7 @@ export const GUIDES: Guide[] = [
           ["L1 — Exposure", "Board, CEO", "How much could we lose, and is it moving", "Annualised loss exposure across the top five scenarios, as a range in currency", "Quarterly"],
           ["L2 — Programme outcome", "Executive committee", "Are our capabilities actually improving", "Median time from intrusion to containment; percentage of revenue-bearing systems with a tested restore in 90 days", "Monthly"],
           ["L3 — Control outcome", "Security leadership", "Is this specific control doing its job across the whole estate", "Percentage of privileged sessions passing through the broker; median days from KEV listing to remediation", "Weekly"],
-          ["L4 — Operational signal", "Engineering teams", "What is happening right now and what should I do", "Detection rule coverage against prioritised ATT&CK techniques; queue age; failed agent check-ins", "Continuous"]
+          ["L4 — Operational signal", "Engineering teams", "What is happening right now and what should I do", "Detection rule coverage against prioritised ATT&CK techniques; conversion rates through the alert triage funnel; queue age; failed agent check-ins", "Continuous"]
         ]
       },
       {

@@ -1153,7 +1153,8 @@ export const chapter: Chapter = {
                 "Personal access tokens in source control and CI, which are owned by the user but authenticate as the user.",
                 "Device certificates and enrolled authenticators, which continue to satisfy device trust checks.",
                 "Any long-lived cloud access key created by that user, which is a separate identity that does not reference their account state.",
-                "Session cookies already present on a machine the organisation does not control."
+                "Session cookies already present on a machine the organisation does not control.",
+                "Local accounts in any application the identity provider does not de-provision through SCIM, which a central disable never reaches."
               ]
             },
             {

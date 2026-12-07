@@ -89,7 +89,7 @@ export const GUIDES: Guide[] = [
           "Transient capital: does any decision read a value that a flash loan can move within one transaction?",
           "Token assumptions: fee-on-transfer, rebasing, missing return value, 6 decimals, blocklist, double-entrypoint. Which are assumed away, and is that written down?",
           "Upgrade: does the new storage layout collide with the old one, and can the upgrade admin change semantics without changing the address users trust?",
-          "Liveness under stress: if the oracle is stale, the sequencer is down, or gas is 3000 gwei, does the protocol fail closed or fail open?",
+          "Liveness under stress: if the oracle is stale, the sequencer is down, or gas is 3000 gwei, does the protocol fail closed or fail open? On a rollup with forced inclusion, a stalled sequencer does not stop everyone: after a delay, a transaction forced through the settlement layer still reaches the contract, for an attacker as well as for users.",
           "Initialisation: can any initialiser be front-run, and does every proxy get initialised in the same transaction it is deployed?"
         ]
       },
@@ -166,8 +166,8 @@ export const GUIDES: Guide[] = [
         items: [
           "Receive the transaction brief out of band, on a channel different from the one that proposed the transaction. The brief states intent in plain language, the destination, the asset, the amount, and the expected Safe transaction hash.",
           "Compute the Safe transaction hash yourself from raw parameters, using a local tool or an independent verifier, not the page proposing the transaction. If the page tells you the hash, the page can lie about the hash.",
-          "Confirm operation type is 0 (call). If it is 1 (delegatecall), stop. Delegatecall is a treasury-scale event and requires its own out-of-band approval path and a named reviewer of the target bytecode.",
-          "Read the destination address on the hardware wallet screen, not the browser. Compare full string, not first and last four characters. Address-poisoning attacks target exactly that habit.",
+          "Confirm operation type is 0 (call). If it is 1 (delegatecall), stop. Delegatecall is a treasury-scale event and requires its own out-of-band approval path and a named reviewer of the target bytecode. Treat a transaction that enables a module or changes the guard the same way: a Safe module can execute transactions without meeting the threshold, so enabling one changes who controls the treasury.",
+          "Read the destination address on the hardware wallet screen, not the browser. Compare full string, not first and last four characters. Address poisoning targets exactly that habit.",
           "Confirm the decoded intent matches the brief. If the device shows raw hex rather than a human sentence, you are blind signing; treat that as a hard stop unless a compensating verification exists.",
           "Simulate the transaction against a fork of current state and read the balance diff. Approve based on the diff, not on the label.",
           "Sign. Then confirm out of band that the number of collected signatures matches the number of signers who consciously signed. A signature you did not intend is the first signal of an interface compromise.",
@@ -193,7 +193,7 @@ export const GUIDES: Guide[] = [
             "Proposal and verification happen on different code paths; verification is a local, pinned, offline-capable tool",
             "Hash computed independently by each signer before the device is touched",
             "Delegatecall disabled at the contract or guard level, or gated behind a separate higher-threshold flow",
-            "A guard contract enforces destination allowlists, asset allowlists and per-epoch limits, so a stolen quorum still cannot reach an arbitrary address",
+            "A transaction guard enforces destination allowlists, asset allowlists and per-epoch limits, so a stolen quorum still cannot reach an arbitrary address",
             "Signing happens on dedicated hardened devices with pinned interface assets and subresource integrity"
           ]
         }
@@ -255,7 +255,7 @@ export const GUIDES: Guide[] = [
           "State divergence. The simulator ran against block N. Execution lands at block N plus k, after an attacker-crafted transaction changed an allowance, an oracle price, or a proxy implementation. Nothing about the simulation was false; it was answered about a world that no longer exists.",
           "Payload divergence. The simulator was given the payload shown to you. The signature was collected over a different payload. This is precisely the Bybit mechanism, and no amount of simulation quality defeats it, because the simulator and the display share the same lie.",
           "Selective behaviour. Malicious contracts detect simulation environments through gas, coinbase, block number, chain id or the absence of a mempool, and behave benignly. Treat any contract whose behaviour depends on environment introspection as hostile by default.",
-          "Semantic divergence. The diff is accurate and benign: you approve a token. The consequence is not: the spender is upgradeable and the approval is unlimited and permanent. Simulators show the delta, not the standing authority you just granted."
+          "Semantic divergence. The diff is accurate and benign: you approve a token. The consequence is not: the spender is upgradeable, and you have granted it an infinite approval that never expires. Simulators show the delta, not the standing authority you just granted."
         ]
       },
       {
@@ -444,7 +444,7 @@ export const GUIDES: Guide[] = [
         title: "The five structural levers",
         items: [
           "Voting power snapshot. Where in time is power measured? A snapshot at proposal creation defeats transient capital entirely; a read at execution invites it. This is the single highest-leverage parameter in the whole system.",
-          "Timelock. How long between passage and execution? The timelock is the community's only exit window and the only period in which a monitoring alert can turn into a human response. Emergency paths that bypass the timelock are where the losses concentrate.",
+          "Timelock. How long between passage and execution? The timelock is the community's only exit window and the only period in which a monitoring alert can turn into a human response. Emergency paths that bypass the timelock are where the losses concentrate. If one must exist, give it to a security council: a named multisig, partly outside the team, whose emergency powers are written down and bounded.",
           "Proposal payload binding. Is the executed code bound to the reviewed code? If a proposal points at an address rather than at a hash of bytecode, then CREATE2 plus SELFDESTRUCT lets an address be redeployed with different code between vote and execution. This is the Tornado Cash lesson.",
           "Quorum and threshold. Quorum protects against apathy capture; threshold protects against narrow-margin capture. Set quorum against observed participation, not aspirational participation, and re-derive it quarterly.",
           "Scope of what governance may touch. Every parameter governance can change is a parameter an attacker can change. Constitutional immutability for the highest-value functions costs flexibility and buys survival."
@@ -808,7 +808,7 @@ export const GUIDES: Guide[] = [
       {
         kind: "principle",
         title: "Name the direction of distrust before choosing a technology",
-        body: "There are two problems and they need different tools. Protecting the host from the workload is a sandboxing problem, solved by syscall interception, virtualization and seccomp. Protecting the workload from the host is a confidential computing problem, solved by memory encryption and remote attestation, and it is strictly harder because the adversary owns the hardware, the hypervisor and the power supply. Decentralized compute networks need both simultaneously, in opposite directions, which is why most of them quietly solve only the first and market the second."
+        body: "There are two problems and they need different tools. Protecting the host from the workload is a sandboxing problem, solved by syscall interception, virtualization and seccomp. Protecting the workload from the host is a confidential computing problem, solved by memory encryption and remote attestation, and it is strictly harder because the adversary owns the hardware, the hypervisor and the power supply. Decentralized compute networks need both simultaneously, in opposite directions, which is why most of them quietly solve only the first and market the second. An AI agent that runs code it wrote is the first problem in a new form, and agent sandboxing is the choice in the table below, made for that workload."
       },
       {
         kind: "table",
@@ -858,7 +858,7 @@ export const GUIDES: Guide[] = [
       {
         kind: "callout",
         title: "The economic attack nobody sandboxes for",
-        body: "In a permissionless compute network the interesting attack is often not escape, it is verification fraud: returning a plausible result without doing the work, or doing the work incorrectly in a way that is expensive to detect. Sandboxing does nothing here. The mitigations are different in kind: redundant execution with cross-checking, random spot re-execution by a verifier who is paid for disagreement, deterministic execution so results are comparable at all, and staking with slashing so being caught costs more than the work saved. If your design has flawless isolation and no answer to lazy or lying providers, you have secured the wrong axis."
+        body: "In a permissionless compute network the interesting attack is often not escape, it is verification fraud: returning a plausible result without doing the work, or doing the work incorrectly in a way that is expensive to detect. Sandboxing does nothing here. The mitigations are different in kind: redundant execution with cross-checking, random spot re-execution by a verifier who is paid for disagreement, deterministic execution so results are comparable at all, and staking with slashing so being caught costs more than the work saved. Optimistic rollups run the same idea at chain scale, where a published result stands unless someone submits a fraud proof inside a challenge window. If your design has flawless isolation and no answer to lazy or lying providers, you have secured the wrong axis."
       },
       {
         kind: "metric",
@@ -1103,7 +1103,7 @@ export const GUIDES: Guide[] = [
       {
         kind: "callout",
         title: "Where probabilistic controls do earn their cost",
-        body: "Two places, and only two. First, detection and telemetry: a classifier that flags likely injection attempts gives you an incident signal and a corpus of real attacks against your own system, which is worth far more than the blocking. Second, raising the cost of casual attacks so your team's attention goes to the serious ones. What they must never do is close a finding. Write them in the probabilistic column of your threat model, measure their recall against your own red team corpus rather than the vendor's, and never let a control whose recall you have not personally measured be the reason an irreversible capability is allowed."
+        body: "Two places, and only two. First, detection and telemetry: a classifier that flags likely injection attempts gives you an incident signal and a corpus of real attacks against your own system, which is worth far more than the blocking. Second, raising the cost of casual attacks so your team's attention goes to the serious ones. What they must never do is close a finding. A classifier is a model too, and an adversarial example built against it is scored as clean. Write them in the probabilistic column of your threat model, measure their recall against your own red team corpus rather than the vendor's, and never let a control whose recall you have not personally measured be the reason an irreversible capability is allowed."
       },
       {
         kind: "quote",
@@ -1251,7 +1251,7 @@ export const GUIDES: Guide[] = [
         rows: [
           ["Domain expert red teaming", "Harms only a specialist can recognise: CBRN uplift, medical error, legal misadvice", "Expensive, slow, and access-constrained; you cannot cover many domains", "Pre-deployment for any capability touching a regulated or high-harm domain"],
           ["Policy vulnerability testing", "Gaps between written policy and actual behaviour, with trust and safety partners", "Only tests policies you have written; blind to unarticulated harms", "Continuously, with external partners on child safety, elections, extremism"],
-          ["Frontier threat red teaming", "National security relevant capabilities: cyber offence, autonomy, bio", "Requires cleared or trusted experts and secure handling of the findings themselves", "At capability thresholds, tied to a scaling policy"],
+          ["Frontier threat red teaming", "National security relevant capabilities: cyber offence, autonomy, bio", "Requires cleared or trusted experts and secure handling of the findings themselves", "At capability thresholds, tied to a scaling policy or a preparedness framework"],
           ["Multilingual and multicultural", "Harms that only exist outside English, and safety training that did not transfer", "Scalability; you cannot cover every language and culture", "Before any launch in a new locale, with local partners, not translators"],
           ["Automated red teaming", "Breadth, regression, and rediscovery of known classes at scale", "Finds what it was designed to find; weak on genuinely novel attacks", "Continuously in CI, as the regression harness"],
           ["Multimodal", "Cross-modality attacks: instructions in images, audio, and documents", "Complexity grows combinatorially with modalities", "Any system that accepts a file or an image, which is now most systems"],

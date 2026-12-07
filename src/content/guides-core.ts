@@ -315,7 +315,8 @@ export const GUIDES: Guide[] = [
           "Apply reachability third, and only third. Function-level reachability tells you whether the vulnerable symbol is on a call path from your entry points. It is the strongest noise reducer available and the easiest to over-trust.",
           "Apply exposure fourth, from network fact and not from architecture intent. Query the load balancers, the security groups, and the service mesh. Intent says it is internal; the config decides.",
           "Batch by fix, not by finding. Thirty CVEs resolved by one framework upgrade are one unit of work. Reporting them as thirty tickets makes your programme look busy and makes your engineers hate you.",
-          "Publish the coverage and efficiency numbers monthly, next to the effort number. This is how you keep the right to set thresholds when someone senior demands you patch every critical."
+          "Publish the coverage and efficiency numbers monthly, next to the effort number. This is how you keep the right to set thresholds when someone senior demands you patch every critical.",
+          "If you need a published scheme to point at, SSVC takes the same view as this lattice. Carnegie Mellon's Software Engineering Institute created it with CISA in 2019, and CISA's own decision tree ends in one of four decisions: Track, Track*, Attend or Act."
         ]
       },
       {
@@ -332,7 +333,7 @@ export const GUIDES: Guide[] = [
           title: "What it legitimately buys",
           items: [
             "Order-of-magnitude noise reduction on transitive dependency findings, which are the bulk of the queue",
-            "A defensible answer to the engineer asking why they must upgrade a library they never call",
+            "A defensible answer to the engineer asking why they must upgrade a library they never call, and, written as a VEX statement, the same answer to a customer asking whether your product is affected",
             "Prioritisation that survives contact with a sprint planning meeting",
             "A forcing function to build a real dependency graph, which pays off again during incident scoping"
           ]
@@ -385,6 +386,12 @@ export const GUIDES: Guide[] = [
       {
         label: "OWASP Top 10:2025, A03 Software Supply Chain Failures",
         note: "The 2025 revision promoted supply chain to third place and broadened it well beyond vulnerable components. Useful framing when arguing that dependency triage is not the whole of supply chain security."
+      },
+      {
+        label: "CISA, Stakeholder-Specific Vulnerability Categorization (SSVC)",
+        note: "CISA's own decision tree, built with the Software Engineering Institute in 2019, and the four decisions it ends in: Track, Track*, Attend and Act.",
+        url: "https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc",
+        checked: "2026-12-06"
       }
     ]
   },
@@ -630,7 +637,7 @@ export const GUIDES: Guide[] = [
           "Lack of awareness — if the control depends on a person noticing something, it is not a control, it is a hope with a training budget.",
           "The team will be more careful — unfalsifiable, unassignable, and gone in six weeks.",
           "We will remind everyone — a reminder is an action item that costs nothing and does nothing, which is precisely why it survives review meetings.",
-          "Root cause — singular. Complex systems fail through the interaction of several factors, and naming one is usually naming the most junior person in the chain.",
+          "Root cause — singular. Complex systems fail through the interaction of several factors, and naming one is usually naming the most junior person in the chain. The Swiss cheese model draws the same picture, in which harm gets through when holes in several imperfect layers line up.",
           "We were targeted by a sophisticated actor — sometimes true, and almost never the useful part. The useful part is which of your controls the sophistication was not needed to defeat."
         ]
       },
@@ -921,8 +928,8 @@ export const GUIDES: Guide[] = [
           ],
           [
             "Ephemeral / session",
-            "TLS session keys, token signing keys, per-request derived keys",
-            "Process memory, short-lived, forward-secret where the protocol allows",
+            "TLS session keys, token signing keys, per-request keys from a key derivation function",
+            "Process memory, short-lived, with forward secrecy where the protocol allows",
             "Minutes to hours, automatically",
             "One session or one signing window. Getting this layer right is what makes the difference between a key leak and a key leak with historical decryption."
           ]
@@ -1051,7 +1058,7 @@ export const GUIDES: Guide[] = [
           "0-5 min — Determine the blast radius before touching anything. What does this credential authorise, in which environments, and is it used by anything on the critical path? Revoking a database credential that six services share, at 14:00 on a Tuesday, is an availability incident you caused. Know before you act.",
           "5-10 min — Decide revoke-now or rotate-then-revoke. Revoke immediately if the secret is public, or if it grants write, deploy, or key-management authority. Rotate first if it is a shared production credential with no fast-revoke path and the exposure was in a private, access-controlled location. Write the decision and the reason in the incident channel; you will be asked about it.",
           "10-20 min — Execute revocation and confirm it with a negative test. Attempt to use the old credential and confirm failure. This is not ceremony: for several major cloud and SaaS providers, a deleted key remains usable for a propagation window, and cached sessions issued under it can outlive it entirely.",
-          "20-30 min — Invalidate derived sessions. This is the step everyone forgets. A revoked API key does not kill the OAuth tokens it minted, the session cookies it issued, or the cloud role sessions it assumed. CircleCI's January 2023 incident turned on exactly this class of problem: stolen session material let an actor impersonate an engineer through a 2FA-backed single sign-on, and the encryption at rest on the stolen data was defeated by extracting keys from running processes.",
+          "20-30 min — Invalidate derived sessions. This is the step everyone forgets, and the best candidate for SOAR: the sessions each credential type can mint are known in advance, so the invalidation can be written once and run every time. A revoked API key does not kill the OAuth tokens it minted, the session cookies it issued, or the cloud role sessions it assumed. CircleCI's January 2023 incident turned on exactly this class of problem: stolen session material let an actor impersonate an engineer through a 2FA-backed single sign-on, and the encryption at rest on the stolen data was defeated by extracting keys from running processes.",
           "30-45 min — Begin the use hunt in parallel with, not after, rotation. Pull every authentication and API event for that credential from first-possible-exposure to revocation. First possible exposure is the commit date or the log write, not the discovery date.",
           "45-60 min — Determine exposure duration and audience. A key in a public repository for eleven months has a different response than a key in a private CI log for two hours. Public exposure of any duration should be assumed compromised: automated scrapers reach public commits within minutes, and cloned copies persist after you force-push.",
           "Hour 1 onwards — Assign three parallel tracks with three owners: proof of death, use hunt, and source analysis. Sequential handling of these is how a two-hour incident becomes a two-week one."
@@ -1123,7 +1130,7 @@ export const GUIDES: Guide[] = [
         items: [
           "Complete the use hunt and write down the confidence statement. Not no evidence of misuse, but: we hold complete API logs for this principal for the full exposure window, we examined every event, and we found no activity outside baseline. If logging did not cover the window, say that instead, plainly, and treat scope as unknown.",
           "Trace the introduction path. Was it committed by a human, injected by a build, printed by a debug statement, embedded in an image layer, or pasted into a ticket? GitGuardian's data found roughly 100,000 valid secrets across 15 million public Docker images including more than 7,000 exposed cloud keys, so image layers are a real and under-checked path.",
-          "Check the other places the same secret lives. Secrets propagate: the same value is usually in a CI variable, a local .env, a Kubernetes secret, a Terraform state file, a Confluence page, and a Slack thread. GitGuardian found 38 percent of collaboration-platform incidents rated critical or urgent, a higher proportion than repository leaks.",
+          "Check the other places the same secret lives. This is secrets sprawl: the same value is usually in a CI variable, a local .env, a Kubernetes secret, a Terraform state file, a Confluence page, and a Slack thread. GitGuardian found 38 percent of collaboration-platform incidents rated critical or urgent, a higher proportion than repository leaks.",
           "Close the class, not the instance. Pre-commit and server-side push protection catches the next accidental commit; short-lived, workload-identity-based credentials eliminate the category. If the credential could have been an OIDC-federated short-lived token, the correct remediation is to make it one, and that should be the finding in your review.",
           "Verify secret lifetime is now short enough that leakage is survivable. The engineering target is that no static credential outlives a single deployment. IBM's research cited in the GitGuardian report puts the average identification and remediation time for breaches involving compromised credentials at 292 days; the only defence that survives that number is credentials that expire on their own.",
           "Run the post-incident review with the dual timeline, and put the introduction path in the contributing-factors table under Design, not under Process. A human pasting a secret is not the cause; a system that accepts a pasted secret and runs with it for a year is."
@@ -1237,6 +1244,7 @@ export const GUIDES: Guide[] = [
           "Separate what you control from what a vendor controls. For a typical enterprise, most of the migration is a procurement question, and the useful artifact is a supplier register with each vendor's published post-quantum roadmap and contractual commitment date.",
           "Record cryptographic agility as a property per system, scored honestly: can this system change algorithm without a code change, with a code change, or only with hardware replacement. That third category is your long-lead budget line and the reason to start now.",
           "Prioritise hybrid key exchange for external-facing and long-lifetime confidential channels. Hybrid constructions such as X25519MLKEM768 combine a classical and a post-quantum exchange so the result is at least as strong as the stronger half — meaning deploying it cannot make you worse off, which is why major browsers and CDNs enabled it ahead of any mandate.",
+          "Take ML-KEM from a maintained library and keep it patched. The KyberSlash researchers found that various Kyber libraries leaked secret information through timing, because one line of code divided a secret value by a public one and the time a division takes varies with its inputs, and they showed the leak was sometimes exploitable. The fix is a constant-time implementation, which is the library's job to provide.",
           "Leave signatures until after the key exchange work, with the exception of long-lived roots. A firmware signing root or a device identity certificate minted today with a fifteen-year life is a decision you cannot revisit, so make that one now with a stateful hash-based or SLH-DSA option."
         ]
       },
@@ -1312,6 +1320,12 @@ export const GUIDES: Guide[] = [
       {
         label: "UK NCSC and BSI guidance on quantum key distribution and PQC migration timelines",
         note: "Both national authorities have published position papers declining to recommend QKD as a general enterprise control. Useful when a vendor is in the room."
+      },
+      {
+        label: "KyberSlash: division timings depending on secrets in Kyber software",
+        note: "Various Kyber libraries divided a secret numerator by a public denominator, and the time a division takes varies with its inputs, so they leaked secret information through timing. The demos show it is sometimes exploitable.",
+        url: "https://kyberslash.cr.yp.to/",
+        checked: "2026-12-06"
       }
     ]
   },
@@ -1413,7 +1427,7 @@ export const GUIDES: Guide[] = [
         kind: "callout",
         title: "The pattern underneath all eight",
         body:
-          "Six of these eight drills describe an adversary using a legitimate mechanism exactly as designed. No malware, no exploit, no anomalous binary — a valid token, a valid consent, a valid credential addition, a valid federation trust. This is why endpoint-centric detection strategies fail against identity attacks, and why the correct instinct in an identity incident is to ask what was granted rather than what was run. Mandiant's M-Trends 2026 makes the same point from the data side: voice phishing rose to the second most common initial infection vector, adversaries harvest OAuth tokens and session cookies rather than passwords, and compromise increasingly moves through third-party SaaS relationships rather than through your perimeter."
+          "Six of these eight drills describe an adversary using a legitimate mechanism exactly as designed. No malware, no exploit, no anomalous binary — a valid token, a valid consent, a valid credential addition, a valid federation trust. This is why endpoint-centric detection strategies fail against identity attacks, and why the correct instinct in an identity incident is to ask what was granted rather than what was run. It is also the case UEBA was built for: a valid credential doing something its owner has never done. Mandiant's M-Trends 2026 makes the same point from the data side: voice phishing rose to the second most common initial infection vector, adversaries harvest OAuth tokens and session cookies rather than passwords, and compromise increasingly moves through third-party SaaS relationships rather than through your perimeter."
       },
       {
         kind: "checklist",
@@ -1563,7 +1577,7 @@ export const GUIDES: Guide[] = [
         kind: "callout",
         title: "The metric trap that has hollowed out more SOCs than any adversary",
         body:
-          "Alert volume, alerts closed, and mean time to triage are workload metrics wearing a quality costume. Optimising them rewards deleting detections and closing tickets fast, and both of those look excellent on a dashboard right up until an incident review shows the signal existed and was suppressed. Measure instead: true positive rate per rule, coverage of techniques with validated detections, the proportion of incidents discovered by your own detections rather than by a third party, and the time from technique publication to a tested detection. Mandiant's M-Trends 2026 reports 52 percent of intrusions detected internally — if your own internal detection rate is materially below that, you have a measurable problem no volume metric will surface."
+          "Alert volume, alerts closed, and mean time to triage are workload metrics wearing a quality costume. Optimising them rewards deleting detections and closing tickets fast, and both of those look excellent on a dashboard right up until an incident review shows the signal existed and was suppressed. Measure instead: true positive rate per rule, coverage of techniques with validated detections, the proportion of incidents discovered by your own detections rather than by a third party, and the time from technique publication to a tested detection. Mandiant's M-Trends 2026 reports 52 percent of intrusions detected internally — if your own internal detection rate is materially below that, you have a measurable problem no volume metric will surface. Ask for the base rate behind any accuracy figure, too. A rule that is 99 percent accurate, on an event that is malicious once in a hundred thousand, raises about a thousand false alerts for every true one, and forgetting that is the base rate fallacy."
       },
       {
         kind: "checklist",

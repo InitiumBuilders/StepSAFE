@@ -602,7 +602,7 @@ export const chapter: Chapter = {
           blocks: [
             {
               kind: "prose",
-              body: "The gap between the getting-started tutorial and an operable node is entirely about defaults. Out of the box, a node joins the public DHT, advertises every block it holds, accepts inbound connections from anyone, and exposes an HTTP API on localhost that has historically been a favourite of drive-by browser-based attacks. This lab walks the changes that matter and, more importantly, the verification that proves each change took effect."
+              body: "The gap between the getting-started tutorial and an operable node is entirely about defaults. Out of the box, a node joins the public DHT, advertises every block it holds, accepts inbound connections from anyone, and exposes an HTTP API on localhost that has historically been a favourite of drive-by browser-based attacks. The DHT and the inbound connections both run on libp2p, the peer-to-peer networking stack under Kubo, and the Swarm settings in the lab configure its connection manager. This lab walks the changes that matter and, more importantly, the verification that proves each change took effect."
             },
             {
               kind: "code",
@@ -651,7 +651,7 @@ export const chapter: Chapter = {
             }
           ],
           praxis: "Stand up a hardened Kubo node, publish one artifact, and run the outside-in verification checklist end to end.",
-          glossary: ["kubo", "pinning", "reprovide", "provider-record-decay", "open-proxy"],
+          glossary: ["kubo", "pinning", "reprovide", "provider-record-decay", "open-proxy", "libp2p"],
           awards: ["node-operator", "outside-in-verifier"]
         },
         {

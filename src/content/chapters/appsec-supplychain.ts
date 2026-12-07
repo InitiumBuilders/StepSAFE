@@ -363,7 +363,7 @@ export const chapter: Chapter = {
               kind: "checklist",
               title: "The full SSRF control set — metadata hardening alone is not a programme",
               items: [
-                "Resolve the hostname once, validate the resulting IP against a deny list of RFC 1918, loopback, link-local and IPv6 unique-local ranges, then connect to that IP with the original Host header set explicitly",
+                "Resolve the hostname once, validate the resulting IP against a deny list of RFC 1918, loopback, link-local and IPv6 unique-local ranges, then connect to that IP with the original Host header set explicitly. Resolving the name again to connect leaves a TOCTOU race condition, which DNS rebinding wins by answering the check with a public address and the connection with an internal one",
                 "Refuse to follow redirects, or re-validate the resolved address on every hop — an allowlisted domain that 302s to 169.254.169.254 defeats naive validation",
                 "Prefer an allowlist of destinations over a deny list wherever the business permits it",
                 "Route all outbound fetches through a dedicated egress proxy in a subnet with no instance role and no route to the metadata endpoint",
@@ -1253,7 +1253,7 @@ export const chapter: Chapter = {
             {
               kind: "prose",
               title: "Why the taxonomy matters more than the incident list",
-              body: "Practitioners collect incidents; professionals collect root causes. A survey of roughly twenty major open source compromises across 2024 and 2025 by Filippo Valsorda found that they cluster into a very small number of causes, which is extraordinarily good news, because it means the defensive list is short. The incidents feel varied because the payloads and blast radii differ enormously. The way in almost never does."
+              body: "Practitioners collect incidents; professionals collect root causes. A survey of roughly twenty major open source compromises across 2024 and 2025 by Filippo Valsorda found that they cluster into a very small number of causes, which is extraordinarily good news, because it means the defensive list is short. The incidents feel varied because the payloads and blast radii differ enormously. The way in almost never does. All four compromise a real package. Two common attacks need no compromise at all: typosquatting publishes a lookalike name and waits for a typing mistake, and dependency confusion publishes an internal package's name to a public registry at a higher version, so a build that looks in both takes the attacker's copy. Both are stopped at the consumer: internal names resolve only from your own registry, and a new dependency's name is checked before it is added."
             },
             {
               kind: "table",
