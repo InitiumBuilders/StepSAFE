@@ -1384,30 +1384,33 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
     in their new blocks, and VEX, forward secrecy, SOAR and transaction guard each open their card in place. The
     seven guides have no sideways scroll at 375 wide. Production runs the new script with no console errors.
   - NOT RUN YET: the gate for parts nine and ten (Start here, item 1).
-- Start here (next session, rewritten 2026-12-06 after part ten). The last release is v2026.12.06 (everything up to
-  the probe fixes, build 3b5855dea4e0). Live since and not yet gated: the walk fix (0142026), part nine (249623d) and
-  part ten (5f10f0b).
+- 2026-12-06, 23:53 CST: v2026.12.06.2 is released. It is the gate for everything live since v2026.12.06: the walk fix
+  (0142026), part nine (249623d) and part ten (5f10f0b). Build d1b49902410d (digest c0f6c5339bb1dacf) passed the type
+  check, the outline, every probe, the wide crawl in three themes and the 20 walks (23:15 to 23:52). Every check
+  passed on its first run. The log is releases/gate-d1b49902410d.txt (7515ce4), and the Release workflow built the
+  tag, checked the live site file by file and signed it (run 47759677762). The ticket waited in the browser line from
+  20:01; it was pointed at part ten's frozen build before it came up, so one gate covers both parts.
+- Start here (next session, rewritten 2026-12-06 after v2026.12.06.2). The last release is v2026.12.06.2 (build
+  d1b49902410d: everything through part ten). Nothing live is ungated.
   Next, strongest first:
-  1. The gate for parts nine and ten. The ticket queued for part nine at 20:01 was pointed at part ten's frozen
-     build before it came up, so one gate covers both. Ticket, waiter log and gate log are in the kit:
-     C:\Users\Initi\stepsafe-glossary-kit\release\gate-part9-ticket.sh (the waiter runs that file, so the name
-     stays), lock-part9.log, gate-d1b49902410d.log. It gates the frozen worktree C:\Users\Initi\stepsafe-part10
-     (branch part10 at 5f10f0b, build d1b49902410d) on port 5218, and starts its own server there if none serves the
-     build. On green, while production still serves d1b49902410d, run this from main:
-     `bash scripts/mirror.sh --release --gate <that log>`. A walk that fails runs again alone with
-     scripts/gate/quiet-walk.sh and adds its own later line. If lock-part9.log never says the ticket came up, the
-     waiter died with its session: run the ticket through the lock again (the command is in its header). Never
-     rebuild stepsafe-part10 before the gate runs.
+  1. MOTRUS, when he chooses: docs/moves/2026-12-06-motrus-moves.md holds six ideas for the next moves, strongest
+     first, each built on something that exists and each with a first step that fits one session. Every one waits
+     for his yes, and its names, thresholds and projects are his.
   2. PKCE and Credible Neutrality stay reachable from the glossary only, until a Step or guide teaches them.
   3. Then: 36 near other names, 326 found nowhere, the 123 related links to no entry (the rest need entries, not
      retargets). Write each part in a fresh worktree; repoint the kit's nearest and relcheck copies per tree. Before
      counting a part done, run the kit's tools/link-kinds.mts on its entries: a sentence in a table cell, a compare
-     column or a timeline teaches the word but draws no link.
+     column or a timeline teaches the word but draws no link. Queue the gate the moment a part's build is frozen,
+     with --exclusive (its walks are timed, and since browser-lock version 5 other runs share the browser unless a
+     run asks for the machine alone), and end its ticket with the kit's release/rerun-failed.sh, which runs a failed
+     check once more alone in the same lock hold.
   4. The voice debt: rewrite the dashes part by part, smallest part first (awards 363, other content 458, glossary
-     491), each sentence read and never a blind replace; probe-dashes tightens as they go.
+     491), each sentence read and rewritten by hand; probe-dashes tightens as they go.
   5. Still open from earlier lists: picomatch (no fix published), Vite 8 held, Models on his phone, a fresh visual
      survey (scripts/look/survey.mjs), and his choices (the first Dash project, the names, Recover, an SSLMate
      account, "Safe multisig" and "Summiting the Pyramid").
+  6. The empty folder C:\Users\Initi\stepsafe-part9: git no longer lists it, but another process held it on
+     2026-12-06. Delete it when nothing does.
 - Reflections from 2026-12-06:
   - A walk with a number typed into it breaks when the content grows, and a ship that skips the walks hides that
     until the next gate. The glossary walks now read the count from the outline. A check counts what it checks from
@@ -1419,6 +1422,12 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
   - A claim about a class has to hold for the whole class: forced inclusion is a property of some rollups.
   - One thing with two names in one guide hides a link. The Safe runbook said "policy guard" in a callout and
     "transaction guard" in the compare beside it, so the entry linked from neither. Give a thing one name per guide.
+  - A rerun written into a ticket before it comes up costs nothing when the gate is green, and when a walk fails
+    under load it saves a second trip through the line. The kit's release/rerun-failed.sh runs every check whose
+    last line failed once more alone, in the same hold, and the failed line stays in the log above the new one.
+  - A waiter can move to a new version of the lock without losing its place: stop it while it waits, confirm its
+    processes are gone (an orphan would keep the ticket alive and could run the ticket twice), then start it again
+    with BROWSER_LOCK_TICKET set to its ticket. A gate whose walks are timed asks for --exclusive.
 - Reflections from 2026-11-25:
   - Reading the law at its source found an error in a Step itself (NIS2 Article 20), where an entry had copied it.
     Before an entry repeats a Step's legal or numbered claim, read the claim at its source.
