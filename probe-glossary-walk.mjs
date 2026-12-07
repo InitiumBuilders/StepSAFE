@@ -11,8 +11,11 @@
    and the console.
      node scripts/serve-dist.mjs 5189 &   then   node probe-glossary-walk.mjs [base] */
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('C:/Users/Initi/semble-up-citizens/node_modules/playwright-core');
+/* the guides the app lists are the outline's (registry.ts reads OUTLINE.guides), so the count comes from there */
+const GUIDES = (() => { const t = readFileSync(new URL('./src/content/outline.gen.ts', import.meta.url), 'utf8'); const s = t.indexOf('\n  guides: ['); return t.slice(s, t.indexOf('\n  ],', s)).split('\n').filter((l) => l.startsWith('    {"id":')).length; })();
 const BASE = process.argv[2] || 'http://localhost:5189';
 const problems = [];
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) problems.push(m); };
@@ -356,7 +359,7 @@ console.log('-- the guides');
     chips: document.querySelectorAll('.gl-subject').length,
     graph: (() => { const b = [...document.querySelectorAll('.gl-subject')].find((x) => x.textContent.includes('Trust graphs')); return b ? b.disabled : null; })(),
   }));
-  ok(g.guides === 60, 'all 60 guides, grouped by subject: ' + g.sections.length + ' subjects');
+  ok(g.guides === GUIDES, 'all ' + GUIDES + ' guides, grouped by subject: ' + g.sections.length + ' subjects');
   ok(g.sections.every((s) => (s.n === 1 ? /One guide/ : new RegExp('^' + s.n + ' guides')).test(s.says)), 'each subject says how many guides it holds');
   ok(g.chips === 12 && g.graph === true, 'the same twelve choices as the glossary; a subject with no guide is there, and off');
   await p.locator('.gl-subject', { hasText: 'Detection' }).click(); await p.waitForTimeout(300);

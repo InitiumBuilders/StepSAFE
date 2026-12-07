@@ -9,8 +9,11 @@
    says which one it used. Exit 2 means no WebKit could be launched, which is not a failure of the site.
      node scripts/serve-dist.mjs 5189 &   then   node probe-glossary-webkit.mjs [base] */
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const BASE = process.argv[2] || 'http://localhost:5189';
+/* the guides the app lists are the outline's (registry.ts reads OUTLINE.guides), so the count comes from there */
+const GUIDES = (() => { const t = readFileSync(new URL('./src/content/outline.gen.ts', import.meta.url), 'utf8'); const s = t.indexOf('\n  guides: ['); return t.slice(s, t.indexOf('\n  ],', s)).split('\n').filter((l) => l.startsWith('    {"id":')).length; })();
 const problems = [];
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) problems.push(m); };
 /* on a phone Find lives in the sheet that More opens */
@@ -42,7 +45,7 @@ const find = async (text) => { await openFind(p); await p.waitForSelector('.pal 
 
 /* the list */
 await nav('StepGuides');
-ok((await p.locator('.gs-guide').count()) === 60 && await noSide(), 'the guides list all 60, with no sideways scroll');
+ok((await p.locator('.gs-guide').count()) === GUIDES && await noSide(), 'the guides list all ' + GUIDES + ', with no sideways scroll');
 await p.locator('.gs-tab', { hasText: 'Glossary' }).tap(); await p.waitForSelector('.gl-row'); await p.waitForTimeout(500);
 const rows = await p.evaluate(() => ({ n: document.querySelectorAll('.gl-row').length, hs: [...new Set([...document.querySelectorAll('.gl-row')].map((r) => Math.round(r.getBoundingClientRect().height)))], row: getComputedStyle(document.querySelector('.gl-subjects')).display, pick: (() => { const s = document.querySelector('.phone-select select'); return s ? { n: s.options.length, h: Math.round(s.getBoundingClientRect().height), first: s.options[0].textContent } : null; })() }));
 ok(rows.n > 400 && rows.hs.length === 1 && rows.row === 'none' && !!rows.pick && rows.pick.n >= 6 && rows.pick.h >= 44 && /^Every subject/.test(rows.pick.first) && await noSide(), 'the glossary lists ' + rows.n + ' terms in even rows (' + rows.hs.join(', ') + 'px), with the subjects in one picker (' + JSON.stringify(rows.pick) + ')');

@@ -1,0 +1,62 @@
+gate started 19:08:33 on 3b5855dea4e0 build 8ef6564fd8cf1e77
+tsc exit 0
+outline exit 0 outline: up to date
+probe-board.mts exit 0 | PROBLEMS (0) | 
+probe-calibration.mts exit 0 | PROBLEMS (0) | 
+probe-check.mts exit 0 | PROBLEMS (0) | checks 5 | statements 60 | structures 51 | sources 33 | CSF categories 20 | oldest source check 2026-11-04 (two-agree)
+probe-claros.mts exit 0 | PROBLEMS (0) | systems 38 | answers 304 | attack asks 114
+probe-conf.mts exit 0 |  | total conflicts authored: 65
+probe-dashes.mts exit 0 | PROBLEMS (0) | ratchet held: 4310 dashes (2026-11-25)
+probe-dynamics.mts exit 0 | PROBLEMS (0) | gauges 15 · checks 30 · moves 144
+probe-ensemble.mts exit 0 | PROBLEMS (0) | time: 200 days 56 ms at most · robust ranking 297 ms on average, 437 ms at most
+probe-gauges.mts exit 0 | PROBLEMS (0) | 
+probe-goals.mts exit 0 | PROBLEMS (0) | 
+probe-ids.mts exit 0 | PROBLEMS (0) | 
+probe-insight.mts exit 0 | PROBLEMS (0) | 
+probe-keyring.mts exit 0 | PROBLEMS (0) | ok   a record restored from a file never brings checks into the record
+probe-law.mts exit 0 | PROBLEMS (0) | read and not cited by number (fine): AI Act 51, DORA 20, NIS2 32
+probe-mind.mts exit 0 | PROBLEMS (0) | 
+probe-modux.mts exit 0 | PROBLEMS (0) | WARNINGS (0)
+probe-onchain.mts exit 0 | PROBLEMS (0) | records 12 | tokens 11 | findings 51 | document types 15 | checks 410
+probe-outlier.mts exit 0 | PROBLEMS (0) | 
+probe-outline.mts exit 0 | PROBLEMS (0) | outline 446 KB · 12 chapters, 728 awards, 61 guides, 14 rooms, 1102 terms, 96 Modux models, 6 Modux courses
+probe-own.mts exit 0 | PROBLEMS (0) | 
+probe-paxt.mts exit 0 | PROBLEMS (0) | ok   none of the stock words
+probe-people.mts exit 0 | PROBLEMS (0) | 
+probe-pitch.mts exit 0 | PROBLEMS (0) | pitch: 352 steps | 728 milestones | 96 models | 38 systems | 1703 cards
+probe-plan.mts exit 0 | PROBLEMS (0) | 
+probe-room.mts exit 0 | PROBLEMS (0) | rooms 14 | places saved and read back 211
+probe-selfread.mts exit 0 | PROBLEMS (0) | selfread: 187 checks | sites named 21 | storage names 13 | answers 12 | federal rows 6
+probe-service.mts exit 0 | PROBLEMS (0) | 
+probe-seva-door.mts exit 0 | PROBLEMS (0) | ok   a client system prompt is ignored
+probe-sources.mts exit 0 | PROBLEMS (0) | 
+probe-study.mts exit 0 | PROBLEMS (0) | 
+probe-subjects.mts exit 0 | PROBLEMS (0) | terms 1102 over 76 domains in 11 subjects | cards 1703
+probe-terms.mts exit 0 | PROBLEMS (0) | ratchet held: 1296 resolved, 377 to no entry, 123 related to no entry (2026-11-25)
+probe-trust.mts exit 0 | PROBLEMS (0) | trust: 103 checks | services named on the privacy page 21 | sbom matches the lockfile
+probe-wide nocturne exit 0 | theme nocturne | places opened 768 | tables 582 | code blocks 166 | pages that scroll sideways 0 | kinds of box that run past their edge 0 PROBLEMS (0) 
+probe-wide meridian exit 0 | theme meridian | places opened 768 | tables 582 | code blocks 166 | pages that scroll sideways 0 | kinds of box that run past their edge 0 PROBLEMS (0) 
+probe-wide mov exit 0 | theme mov | places opened 768 | tables 582 | code blocks 166 | pages that scroll sideways 0 | kinds of box that run past their edge 0 PROBLEMS (0) 
+probe-tabbar.mjs exit 0 | ok 53 | PROBLEMS (0) | 19:19:37
+probe-back.mjs exit 0 | ok 95 | PROBLEMS (0) | 19:22:41
+probe-touch.mjs exit 0 | ok 81 | PROBLEMS (0) | 19:23:29
+probe-play-walk.mjs exit 0 | ok 59 | PROBLEMS (0) | 19:25:17
+probe-check-walk.mjs exit 0 | ok 108 | PROBLEMS (0) | 19:27:56
+probe-glossary-walk.mjs exit 1 | ok 104 | PROBLEMS (1) | 19:30:11
+probe-glossary-webkit.mjs exit 1 | ok 26 | PROBLEMS (1) | 19:31:38
+probe-csp.mjs exit 0 | ok 7 | PROBLEMS (0) | 19:32:36
+probe-motrus.mjs exit 0 | ok 78 | PROBLEMS (0) | 19:34:02
+probe-dasha.mjs exit 0 | ok 26 | PROBLEMS (0) | 19:34:17
+probe-dasha-voice.mjs exit 0 | ok 16 | PROBLEMS (0) | 19:34:35
+probe-paxt-walk.mjs exit 0 | ok 32 | PROBLEMS (0) | 19:34:55
+probe-read-walk.mjs exit 0 | ok 79 | PROBLEMS (0) | 19:35:55
+probe-read-webkit.mjs exit 0 | ok 17 | PROBLEMS (0) | 19:36:13
+probe-ownrecord-walk.mjs exit 0 | ok 78 | PROBLEMS (0) | 19:36:44
+probe-keys.mjs exit 0 | ok 10 | PROBLEMS (0) | 19:36:58
+probe-table-walk.mjs exit 0 | ok 41 | PROBLEMS (0) | 19:37:20
+probe-tabrow-walk.mjs exit 0 | ok 45 | PROBLEMS (0) | 19:39:08
+probe-glyph-walk.mjs exit 0 | ok 5 | PROBLEMS (0) | 19:41:35
+probe-wide-walk.mjs exit 0 | ok 36 | PROBLEMS (0) | 19:42:13
+gate finished 19:42:13
+probe-glossary-walk.mjs exit 0 | ok 105 | PROBLEMS (0) | 19:42:19 to 19:44:34 | quiet at the start | others: windows max 2, wsl max 0, least free 912 MB
+probe-glossary-webkit.mjs exit 0 | ok 27 | PROBLEMS (0) | 19:44:57 to 19:46:19 | quiet at the start | others: windows max 1, wsl max 0, least free 750 MB
