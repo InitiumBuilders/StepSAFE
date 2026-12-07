@@ -802,7 +802,7 @@ export const GUIDES: Guide[] = [
           ["Named review trigger", "Catches change between annual reviews", "The system becomes internet-facing in month four and the acceptance silently no longer describes reality"],
           ["Quantified exposure with a stated basis", "Makes acceptances comparable and prioritisable across the portfolio", "You cannot answer which of our 60 accepted risks matters most, so none of them get funded"],
           ["Compensating controls limited to those that exist", "Prevents the memo from describing an aspirational architecture", "The memo lists a control that was never deployed, and it is now a written misstatement in an audit file"],
-          ["Path to closure with a cost", "Turns the acceptance into a budget request with a queue position", "Acceptances become a landfill instead of a backlog, and the security debt under them is never priced"],
+          ["Path to closure with a cost", "Turns the acceptance into a budget request with a queue position", "Acceptances become a landfill instead of a backlog"],
           ["Counsel confirmation on obligations", "Catches the acceptance that contradicts a customer commitment or a filing", "You accept a risk that your own contract or 10-K says you have addressed"],
           ["Security signature scoped to accuracy", "Lets you sign an accurate memo you disagree with", "Security refuses to sign, the memo goes unsigned, and the risk is taken anyway with no record at all"]
         ]
@@ -833,7 +833,7 @@ export const GUIDES: Guide[] = [
           "The blanket acceptance: legacy systems are accepted until modernisation, with no scope, no exposure, and no date. This is a decision to stop managing an entire estate.",
           "The security-signed acceptance: security accepts the risk on behalf of the business, which inverts the entire point and leaves the function owning consequences it cannot fund away.",
           "The acceptance-as-approval-workflow: a ticket queue where acceptances are granted in bulk by whoever is on rota, producing volume with no deliberation.",
-            "The unquantified portfolio: two hundred acceptances, none with a number, so aggregate exposure is unknowable and the register cannot inform a budget conversation.",
+            "The unquantified portfolio: two hundred acceptances, none with a number, so aggregate exposure is unknowable and the register cannot inform a budget conversation. Each acceptance is security debt, and until it carries a number, nobody can say what paying it down would cost.",
           "The acceptance that contradicts a filing: the memo accepts a condition that the company's own annual disclosure describes as controlled. Counsel review exists to catch precisely this.",
           "The retroactive acceptance: written after the incident to establish that the risk was known and accepted. This is worse than no memo, in every forum where it will be read."
         ]
@@ -1473,7 +1473,7 @@ export const GUIDES: Guide[] = [
           ["L1 — Exposure", "Board, CEO", "How much could we lose, and is it moving", "Annualised loss exposure across the top five scenarios, as a range in currency", "Quarterly"],
           ["L2 — Programme outcome", "Executive committee", "Are our capabilities actually improving", "Median time from intrusion to containment; percentage of revenue-bearing systems with a tested restore in 90 days", "Monthly"],
           ["L3 — Control outcome", "Security leadership", "Is this specific control doing its job across the whole estate", "Percentage of privileged sessions passing through the broker; median days from KEV listing to remediation", "Weekly"],
-          ["L4 — Operational signal", "Engineering teams", "What is happening right now and what should I do", "Detection rule coverage against prioritised ATT&CK techniques; conversion rates through the alert triage funnel; queue age; failed agent check-ins", "Continuous"]
+          ["L4 — Operational signal", "Engineering teams", "What is happening right now and what should I do", "Detection rule coverage against prioritised ATT&CK techniques; queue age; failed agent check-ins", "Continuous"]
         ]
       },
       {
@@ -1520,7 +1520,7 @@ export const GUIDES: Guide[] = [
           "Decision test: name the specific decision this changes and the threshold at which the decision flips. If neither exists, delete it.",
           "Denominator test: percentages need a denominator you can defend. Ninety percent of what, counted how, by whom?",
           "Gaming test: what is the cheapest way to improve this number without improving reality? If that path is easy and invisible, the metric will drift there whether or not anyone intends it.",
-          "Direction test: does everyone agree which direction is good? Alert volume fails this — it can rise because detection improved or because the environment degraded.",
+          "Direction test: does everyone agree which direction is good? Alert volume fails this — it can rise because detection improved or because the environment degraded. Conversion rates through the alert triage funnel pass it: a larger share of alerts confirmed as real means less noise, whatever the volume does.",
           "Latency test: can it move fast enough to inform the decision it serves? A quarterly number cannot drive a weekly decision.",
           "Survivability test: will this still be measurable the same way in two years, after a tooling change? Metrics tied to a vendor's dashboard vanish with the vendor and take your trend line with them.",
           "Comparison test: is there an external benchmark, even a rough one? An 11-day industry median dwell time makes your own number legible to a board in a way that no internal target can."

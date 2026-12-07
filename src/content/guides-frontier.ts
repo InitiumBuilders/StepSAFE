@@ -201,7 +201,7 @@ export const GUIDES: Guide[] = [
       {
         kind: "callout",
         title: "The control that actually breaks the Bybit chain",
-        body: "Every downstream control assumes the signer can see truth. Only two controls remove that assumption. First, independent hash computation: if all six signers derive the same hash from raw parameters using tooling that never touched the proposing origin, injected display code cannot survive. Second, an on-chain policy guard: an allowlist of destinations and a ban on delegatecall means a fully deceived quorum still executes something harmless. Everything else is hygiene. Build these two first."
+        body: "Every downstream control assumes the signer can see truth. Only two controls remove that assumption. First, independent hash computation: if all six signers derive the same hash from raw parameters using tooling that never touched the proposing origin, injected display code cannot survive. Second, an on-chain transaction guard: an allowlist of destinations and a ban on delegatecall means a fully deceived quorum still executes something harmless. Everything else is hygiene. Build these two first."
       },
       {
         kind: "metric",
@@ -1251,7 +1251,7 @@ export const GUIDES: Guide[] = [
         rows: [
           ["Domain expert red teaming", "Harms only a specialist can recognise: CBRN uplift, medical error, legal misadvice", "Expensive, slow, and access-constrained; you cannot cover many domains", "Pre-deployment for any capability touching a regulated or high-harm domain"],
           ["Policy vulnerability testing", "Gaps between written policy and actual behaviour, with trust and safety partners", "Only tests policies you have written; blind to unarticulated harms", "Continuously, with external partners on child safety, elections, extremism"],
-          ["Frontier threat red teaming", "National security relevant capabilities: cyber offence, autonomy, bio", "Requires cleared or trusted experts and secure handling of the findings themselves", "At capability thresholds, tied to a scaling policy or a preparedness framework"],
+          ["Frontier threat red teaming", "National security relevant capabilities: cyber offence, autonomy, bio", "Requires cleared or trusted experts and secure handling of the findings themselves", "At capability thresholds, tied to a scaling policy"],
           ["Multilingual and multicultural", "Harms that only exist outside English, and safety training that did not transfer", "Scalability; you cannot cover every language and culture", "Before any launch in a new locale, with local partners, not translators"],
           ["Automated red teaming", "Breadth, regression, and rediscovery of known classes at scale", "Finds what it was designed to find; weak on genuinely novel attacks", "Continuously in CI, as the regression harness"],
           ["Multimodal", "Cross-modality attacks: instructions in images, audio, and documents", "Complexity grows combinatorially with modalities", "Any system that accepts a file or an image, which is now most systems"],
@@ -1267,7 +1267,7 @@ export const GUIDES: Guide[] = [
           "Week 3 to 6 — Stand up the corpus and the harness before hiring more people. Every attack anyone finds goes into a versioned corpus with an expected-behaviour assertion, and the corpus runs on every model and prompt change. Without this, findings evaporate and the same bug ships twice.",
           "Week 4 to 8 — Run the first manual campaign against the highest-risk surface. Timebox it. Publish the findings internally with severity, exploitability, and a named owner per finding.",
           "Week 6 to 10 — Establish the external partner relationships that take longest to build: domain experts, trust and safety organisations, and locale partners. These have lead times measured in months and you want them in place before you need them.",
-          "Week 8 to 12 — Define and publish the pre-deployment gate: which evaluations must run, what thresholds block, who signs off, and how an exception is granted and recorded. An exception process that exists is far healthier than one that is invented under launch pressure.",
+          "Week 8 to 12 — Define and publish the pre-deployment gate: which evaluations must run, what thresholds block, who signs off, and how an exception is granted and recorded. An exception process that exists is far healthier than one that is invented under launch pressure. If your organisation has a preparedness framework or a scaling policy, its capability thresholds belong in this gate as blocking conditions.",
           "Week 10 to 12 — Run the first gate for real on a low-stakes release, so the mechanism is exercised before it matters. The first time you block a launch should not also be the first time you use the process."
         ]
       },

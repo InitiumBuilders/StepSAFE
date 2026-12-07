@@ -1369,29 +1369,43 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
     the SCIM item in The Session That Would Not Die. The SSRF lab runs in MOTUS MODE, so a NOVUS learner sees its
     door; its sentence is checked in the shipped files. Production runs the new script with no console errors.
   - NOT RUN YET: part nine's gate (Start here, item 1).
-- Start here (next session, rewritten 2026-12-06 after part nine). The last release is v2026.12.06 (everything up to
-  the probe fixes, build 3b5855dea4e0). Live since and not yet gated: the walk fix (0142026) and part nine (249623d).
+- 2026-12-06, 20:43 CST: part ten is live (5f10f0b; production unitium-safe-cg8acbvk8,
+  dpl_CUY9QzxvyXJcfJqTqDKQJ1jBEnQ2, build d1b49902410d, digest c0f6c5339bb1dacf, 101 of 101 the same as dist). The
+  eight part nine entries that showed as plain text now show as links. Each has its sentence in a block of the same
+  guide that links: alert triage funnel in the metrics tree's direction test, security debt in the risk memo's
+  unquantified portfolio, key derivation function and forward secrecy in a new design step for the ephemeral layer
+  of the key hierarchy, VEX in the reachability step of exploit triage, SOAR in closing the class after a leaked
+  secret, and preparedness framework in the AI red team's pre-deployment gate. The Safe runbook's callout called the
+  transaction guard a policy guard; it now uses the name the compare beside it uses, so the term links there. The
+  seven cells the others left went back to their words from before part nine. Of part nine's 39 entries, 38 show as
+  links and libp2p as a chip on the Kubo lab; none as plain text (the kit's tools/link-kinds.mts). Patch script,
+  commit message and probe log: the kit's part10 folder.
+  - Checked in the pane on the frozen build (localhost:5218, the same build as production): all eight show as links
+    in their new blocks, and VEX, forward secrecy, SOAR and transaction guard each open their card in place. The
+    seven guides have no sideways scroll at 375 wide. Production runs the new script with no console errors.
+  - NOT RUN YET: the gate for parts nine and ten (Start here, item 1).
+- Start here (next session, rewritten 2026-12-06 after part ten). The last release is v2026.12.06 (everything up to
+  the probe fixes, build 3b5855dea4e0). Live since and not yet gated: the walk fix (0142026), part nine (249623d) and
+  part ten (5f10f0b).
   Next, strongest first:
-  1. Part nine's gate, queued 2026-12-06 20:01 (10th of 10). Ticket, waiter log and gate log are in the kit:
-     C:\Users\Initi\stepsafe-glossary-kit\release\gate-part9-ticket.sh, lock-part9.log, gate-1789d6201ab3.log. It
-     gates the frozen worktree C:\Users\Initi\stepsafe-part9 (branch part9 at 249623d, build 1789d6201ab3) on port
-     5218, and starts its own server there if none serves the build. On green, while production still serves
-     1789d6201ab3: `bash scripts/mirror.sh --release --gate <that log>` from main. A walk that fails runs again alone
-     with scripts/gate/quiet-walk.sh and adds its own later line. If lock-part9.log never says the ticket came up,
-     the waiter died with its session: run the ticket through the lock again (the command is in its header). Never
-     rebuild stepsafe-part9 before the gate runs.
-  2. Eight of part nine's entries show as plain text, because tables, compare columns and timelines draw no links
-     (src/components/Blocks.tsx): alert-triage-funnel, forward-secrecy, key-derivation-function,
-     preparedness-framework and security-debt (tables), transaction-guard and vex (compare), soar (timeline). Either
-     give each a sentence in a block that links, or let those block kinds link terms; the second changes walked
-     tables at phone size, so measure probe-table-walk's pages first. The kit's tools/link-kinds.mts reports where
-     any entry shows as a link, a chip or plain text.
-  3. PKCE and Credible Neutrality stay reachable from the glossary only, until a Step or guide teaches them.
-  4. Then: 36 near other names, 326 found nowhere, the 123 related links to no entry (the rest need entries, not
-     retargets). Write each part in a fresh worktree; repoint the kit's nearest and relcheck copies per tree.
-  5. The voice debt: rewrite the dashes part by part, smallest part first (awards 363, other content 458, glossary
+  1. The gate for parts nine and ten. The ticket queued for part nine at 20:01 was pointed at part ten's frozen
+     build before it came up, so one gate covers both. Ticket, waiter log and gate log are in the kit:
+     C:\Users\Initi\stepsafe-glossary-kit\release\gate-part9-ticket.sh (the waiter runs that file, so the name
+     stays), lock-part9.log, gate-d1b49902410d.log. It gates the frozen worktree C:\Users\Initi\stepsafe-part10
+     (branch part10 at 5f10f0b, build d1b49902410d) on port 5218, and starts its own server there if none serves the
+     build. On green, while production still serves d1b49902410d, run this from main:
+     `bash scripts/mirror.sh --release --gate <that log>`. A walk that fails runs again alone with
+     scripts/gate/quiet-walk.sh and adds its own later line. If lock-part9.log never says the ticket came up, the
+     waiter died with its session: run the ticket through the lock again (the command is in its header). Never
+     rebuild stepsafe-part10 before the gate runs.
+  2. PKCE and Credible Neutrality stay reachable from the glossary only, until a Step or guide teaches them.
+  3. Then: 36 near other names, 326 found nowhere, the 123 related links to no entry (the rest need entries, not
+     retargets). Write each part in a fresh worktree; repoint the kit's nearest and relcheck copies per tree. Before
+     counting a part done, run the kit's tools/link-kinds.mts on its entries: a sentence in a table cell, a compare
+     column or a timeline teaches the word but draws no link.
+  4. The voice debt: rewrite the dashes part by part, smallest part first (awards 363, other content 458, glossary
      491), each sentence read and never a blind replace; probe-dashes tightens as they go.
-  6. Still open from earlier lists: picomatch (no fix published), Vite 8 held, Models on his phone, a fresh visual
+  5. Still open from earlier lists: picomatch (no fix published), Vite 8 held, Models on his phone, a fresh visual
      survey (scripts/look/survey.mjs), and his choices (the first Dash project, the names, Recover, an SSLMate
      account, "Safe multisig" and "Summiting the Pyramid").
 - Reflections from 2026-12-06:
@@ -1403,6 +1417,8 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
   - "Reached" means a sentence teaches the entry; it does not promise a link. Eight of part nine's 39 sit in blocks
     that draw plain text. Check how an entry shows (tools/link-kinds.mts) before counting it done.
   - A claim about a class has to hold for the whole class: forced inclusion is a property of some rollups.
+  - One thing with two names in one guide hides a link. The Safe runbook said "policy guard" in a callout and
+    "transaction guard" in the compare beside it, so the entry linked from neither. Give a thing one name per guide.
 - Reflections from 2026-11-25:
   - Reading the law at its source found an error in a Step itself (NIS2 Article 20), where an entry had copied it.
     Before an entry repeats a Step's legal or numbered claim, read the claim at its source.
