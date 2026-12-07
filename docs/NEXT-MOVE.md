@@ -1389,7 +1389,8 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
   check, the outline, every probe, the wide crawl in three themes and the 20 walks (23:15 to 23:52). Every check
   passed on its first run. The log is releases/gate-d1b49902410d.txt (7515ce4), and the Release workflow built the
   tag, checked the live site file by file and signed it (run 47759677762). The ticket waited in the browser line from
-  20:01; it was pointed at part ten's frozen build before it came up, so one gate covers both parts.
+  20:01; it was pointed at part ten's frozen build before it came up, so one gate covers both parts. After
+  the release, the part ten worktree was removed and the empty stepsafe-part9 folder was deleted.
 - Start here (next session, rewritten 2026-12-06 after v2026.12.06.2). The last release is v2026.12.06.2 (build
   d1b49902410d: everything through part ten). Nothing live is ungated.
   Next, strongest first:
@@ -1409,8 +1410,6 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
   5. Still open from earlier lists: picomatch (no fix published), Vite 8 held, Models on his phone, a fresh visual
      survey (scripts/look/survey.mjs), and his choices (the first Dash project, the names, Recover, an SSLMate
      account, "Safe multisig" and "Summiting the Pyramid").
-  6. The empty folder C:\Users\Initi\stepsafe-part9: git no longer lists it, but another process held it on
-     2026-12-06. Delete it when nothing does.
 - Reflections from 2026-12-06:
   - A walk with a number typed into it breaks when the content grows, and a ship that skips the walks hides that
     until the next gate. The glossary walks now read the count from the outline. A check counts what it checks from
