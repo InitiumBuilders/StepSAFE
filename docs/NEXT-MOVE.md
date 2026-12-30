@@ -1467,17 +1467,26 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
     Public copy 1df5985.
   - The gate: queued 02:10 on the frozen copy C:\Users\Initi\stepsafe-gate1230 (detached at ff836aa, port 5219),
     exclusive, through the kit's release/gate1230-ticket.sh, which ends with release/rerun-failed.sh.
-- Start here (next session, written 2026-12-30). The last release is v2026.12.06.2. Live since then: the room above.
+- 2026-12-30, 04:19 CST: v2026.12.30 is released. It holds the room The Count That Locks and the player's single stop
+  (ff836aa), and the welcome page's counts regenerated for the room (ed37b03). The first gate, on ff836aa, failed one
+  check, twice: probe-pitch found src/content/pitch.ts still counting 14 rooms. The page reads none of the fields that
+  changed (StudyPreview, the one reader of study.cards, is imported by nothing), so the build stayed byte for byte the
+  same and no visitor saw a wrong number. Before a ship that adds content, run every quick probe (about ten minutes,
+  outside the browser lock). The second gate, on ed37b03, build 2b1e3a3575b3 (digest 60c02b9e207c4a5c), passed the
+  type check, the outline, all 34 quick probes, the wide crawl in three themes and the 20 walks (03:38 to 04:17).
+  Every check passed on its first run. The live walks on production: 12 of 12 and the mainnet token read, at 02:44 to
+  03:05 on these same bytes. The log is releases/gate-2b1e3a3575b3.txt (29c912b), and the Release workflow built the
+  tag, checked the live site file by file and signed it (run 52729284916). The gate worktree stepsafe-gate1230 was
+  removed afterwards.
+- Start here (next session, rewritten 2026-12-30 after v2026.12.30). The last release is v2026.12.30 (ed37b03, build
+  2b1e3a3575b3: everything through the room). Nothing live is ungated.
   Next, strongest first:
-  1. If v2026.12.30 is not out yet: read the kit's release/gate-2b1e3a3575b3.log. On green, run
-     bash scripts/mirror.sh --release --gate <that log>, check the Release workflow on GitHub, then remove the
-     stepsafe-gate1230 worktree.
-  2. MOTRUS, when he chooses: five ideas wait in docs/moves/2026-12-06-motrus-moves.md (idea 3 is now the room).
+  1. MOTRUS, when he chooses: five ideas wait in docs/moves/2026-12-06-motrus-moves.md (idea 3 is now the room).
      Each waits for his yes, and its names, thresholds and projects are his.
-  3. The strongest answer sits second in 64 of the other 104 room decisions and fourth in none, and second in 95
+  2. The strongest answer sits second in 64 of the other 104 room decisions and fourth in none, and second in 95
      of the 159 decisions inside Steps. A learner who notices can score without reading. Spreading the order is a
      content edit with a probe behind it; his call.
-  4. Carried over: PKCE and Credible Neutrality reachable only from the glossary; 36 near other names, 326 found
+  3. Carried over: PKCE and Credible Neutrality reachable only from the glossary; 36 near other names, 326 found
      nowhere and 123 related links to no entry; the voice debt; picomatch, Vite 8, Models on his phone, a fresh visual
      survey, and his choices from the earlier lists.
 - Reflections from 2026-12-30:
