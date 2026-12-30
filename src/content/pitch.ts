@@ -71,10 +71,10 @@ export const PITCH = {
   ]
  },
  "awards": {
-  "total": 728,
+  "total": 732,
   "small": 242,
-  "strong": 423,
-  "safe": 63,
+  "strong": 425,
+  "safe": 65,
   "examples": {
    "small": [
     {
@@ -130,8 +130,8 @@ export const PITCH = {
   ]
  },
  "practice": {
-  "rooms": 14,
-  "injects": 225,
+  "rooms": 15,
+  "injects": 241,
   "examples": [
    {
     "title": "Custody: The Night the Checkpoint Moved",
@@ -704,7 +704,7 @@ export const PITCH = {
   ]
  },
  "study": {
-  "cards": 1703,
+  "cards": 1704,
   "kinds": {
    "term": 1102,
    "model": 96,
@@ -712,7 +712,7 @@ export const PITCH = {
    "step": 352,
    "threat": 62,
    "stack": 13,
-   "room": 14,
+   "room": 15,
    "incident": 3
   },
   "kindLabels": {
