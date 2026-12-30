@@ -876,5 +876,61 @@ export const AWARDS: Award[] = [
     respect: 107,
     trust: 5,
     domain: "simulation"
+  },
+  {
+    id: "strong-count-that-locks",
+    tier: "strong",
+    name: "Keeper of the Count",
+    glyph: "⊙",
+    statement: "Earned convening SoundMind Team Eleven’s MOTRUS on the Tarnwell network, where the count that locked was a count anyone could check.",
+    criteria: "Complete the simulation “The Count That Locks” (a payments network of fourteen independent organizations adopting Two person integrity together) and hold this line through the decisions that tested it.",
+    research: "A threshold works because of how people cooperate. In Fischbacher, Gächter and Fehr’s 2001 public goods experiment, 50 percent of subjects contributed more the more others contributed, and about a third contributed nothing whatever others did. A commitment that binds only when enough others commit is built for that half, and it makes the count the thing an attacker moves: invented members push it up, and a withdrawal timed for the last hour pulls it down. Asking every member for the same proof of identity and closing withdrawals before the deadline keep the count true from both ends.",
+    researchLinks: [{ label: "Fischbacher, Gächter and Fehr, Are people conditionally cooperative? Economics Letters, 2001 (RePEc)", url: "https://ideas.repec.org/a/eee/ecolet/v71y2001i3p397-404.html", checked: "2026-12-30" }],
+    rarity: "rare",
+    respect: 96,
+    trust: 7,
+    domain: "simulation"
+  },
+  {
+    id: "safe-shown-over-said",
+    tier: "safe",
+    name: "Shown Over Said",
+    glyph: "◈",
+    statement: "Earned convening SoundMind Team Eleven’s MOTRUS on the Tarnwell network, where a proof counted for what a record could show.",
+    criteria: "Complete the simulation “The Count That Locks” (a payments network of fourteen independent organizations adopting Two person integrity together) and hold this line through the decisions that tested it.",
+    research: "Independence is measured by what the parts share. The Ronin bridge needed five of its nine validator keys to move funds; in March 2022 an attacker controlled four validators run by Sky Mavis and one run by Axie DAO, and more than 600 million dollars left, as The Record reported on 29 March 2022. Two witnesses with one owner are one witness, and a record anyone can check outranks what either of them says.",
+    researchLinks: [{ label: "The Record, More than $625 million stolen in DeFi hack of Ronin Network, 29 March 2022", url: "https://therecord.media/more-than-625-million-stolen-in-defi-hack-of-ronin-network", checked: "2026-12-30" }],
+    rarity: "uncommon",
+    respect: 72,
+    trust: 6,
+    domain: "simulation"
+  },
+  {
+    id: "strong-terms-held-still",
+    tier: "strong",
+    name: "The Terms Held Still",
+    glyph: "⟁",
+    statement: "Earned convening SoundMind Team Eleven’s MOTRUS on the Tarnwell network, where every member was bound to exactly the text it read.",
+    criteria: "Complete the simulation “The Count That Locks” (a payments network of fourteen independent organizations adopting Two person integrity together) and hold this line through the decisions that tested it.",
+    research: "On or about 21 February 2025 about 1.5 billion dollars in virtual assets left Bybit, and the FBI attributed the theft to North Korea on 26 February 2025. NCC Group’s analysis shows that the transaction the signers approved had its operation type set to delegatecall, which let it replace the wallet’s code. What a screen shows and what a device signs can differ whenever both arrive through a channel an attacker can change. Terms kept as plain text and hashed on each signer’s own device, and emergency terms that end unless the standard lane ratifies them, keep what members signed equal to what they read.",
+    researchLinks: [{ label: "FBI, North Korea Responsible for $1.5 Billion Bybit Hack, 26 February 2025", url: "https://www.ic3.gov/PSA/2025/PSA250226", checked: "2026-12-30" }, { label: "NCC Group, Bybit Hack: In-Depth Technical Analysis", url: "https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/", checked: "2026-12-30" }],
+    rarity: "rare",
+    respect: 96,
+    trust: 8,
+    domain: "simulation"
+  },
+  {
+    id: "safe-five-or-more",
+    tier: "safe",
+    name: "Five Or More",
+    glyph: "∴",
+    statement: "Earned convening SoundMind Team Eleven’s MOTRUS on the Tarnwell network, where a member could report a failed test without being named for it.",
+    criteria: "Complete the simulation “The Count That Locks” (a payments network of fourteen independent organizations adopting Two person integrity together) and hold this line through the decisions that tested it.",
+    research: "The cell size suppression policy of the US Centers for Medicare & Medicaid Services forbids reporting any count from 1 to 10, and any figure from which such a count could be worked out using other reported numbers. A result from a small group names its members to anyone who knows who reported, and two releases that differ by one member publish that member’s result as a subtraction. A floor of five members for every result, and a difference of five or more between releases, lets a member report a failed test without being named for it. Failures reported from the field are the evidence a card improves from, and they arrive only while reporting stays safe.",
+    researchLinks: [{ label: "ResDAC, CMS Cell Size Suppression Policy, version of 26 January 2024", url: "https://resdac.org/articles/cms-cell-size-suppression-policy", checked: "2026-12-30" }],
+    rarity: "uncommon",
+    respect: 72,
+    trust: 6,
+    domain: "simulation"
   }
 ];

@@ -47,6 +47,7 @@ import { MODULES as SIM_EXCHANGE } from './practice/exchange-treasury';
 import { MODULES as SIM_ENTERPRISE } from './practice/enterprise-crisis';
 import { MODULES as SIM_GRAPH } from './practice/graph-decinfra';
 import { MODULES as SIM_EVO } from './practice/evo-capstone';
+import { MODULES as SIM_MOTRUS } from './practice/motrus-rehearsal';
 import { OUTLIER_CHAPTER } from './outlier/chapter';
 import { callMinutes } from '../lib/oneDecision';
 import { MODUX_MODELS, MODUX_CHAPTERS, MODUX_PROJECTS } from './modux';
@@ -94,7 +95,7 @@ export const FULL: FullContent = {
     .map(t => (TERM_ALIASES[t.id] ? { ...t, aliases: [...(t.aliases || []), ...TERM_ALIASES[t.id]] } : t))
     .sort((a, b) => a.term.localeCompare(b.term)),
   /* each room also carries the minutes each of its decisions takes by itself, and its count of injects; the outline keeps both */
-  sims: [...SIM_AI, ...SIM_EXCHANGE, ...SIM_ENTERPRISE, ...SIM_GRAPH, ...SIM_EVO].map(m => Object.assign(m, { calls: callMinutes(m), injectCount: m.injects.length })),
+  sims: [...SIM_AI, ...SIM_EXCHANGE, ...SIM_ENTERPRISE, ...SIM_GRAPH, ...SIM_EVO, ...SIM_MOTRUS].map(m => Object.assign(m, { calls: callMinutes(m), injectCount: m.injects.length })),
   projects: PROJECTS_RAW,
   moduxModels: MODUX_MODELS,
   moduxChapters: MODUX_CHAPTERS,

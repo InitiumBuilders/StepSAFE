@@ -9,6 +9,9 @@ export const DEF = {
     title: 'Built To Hold Under Pressure',
     lede: 'Each rule of the move answers a way someone could attack it. These are the eight we planned for first.',
     caption: 'Eight attacks arrive from eight sides of the move. Each one stops at the rule built to meet it, and the move holds.',
+    /* the practice room that runs a move through all eight (src/content/practice/motrus-rehearsal.ts); probe-motrus-room.mts
+       checks the title and the address against the room */
+    room: { label: 'Rehearse the eight', title: 'The Count That Locks', href: '/#/room/sim-motrus-count-that-locks' },
     rows: [
       { t: 'Fake organizations', d: 'A commitment counts only from a verified identity, one per organization, proven by its domain or its treasury.' },
       { t: 'A last-minute withdrawal', d: 'Withdrawals close three days before the deadline, so the count everyone sees is the count that locks.' },

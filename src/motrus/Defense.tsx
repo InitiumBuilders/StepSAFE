@@ -99,6 +99,7 @@ export function Holds() {
         <p className="mt-kicker">{D.kicker}</p>
         <h2 className="mt-h2" id="holds-h">{D.title}</h2>
         <p className="mt-p mt-p-wide">{D.lede}</p>
+        <a className="mt-btn df-room" href={D.room.href}>{D.room.label}: {D.room.title}</a>
         <div className={'df-wing df-shield' + s.cls} ref={s.ref}>
           <Rows rows={D.rows.slice(0, 4)} start={0} side="left" />
           <figure className="df-fig">

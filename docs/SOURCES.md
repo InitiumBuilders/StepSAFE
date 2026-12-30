@@ -4,7 +4,7 @@ Every research note, source line and piece of evidence in StepSAFE :: The Praxis
 
 | Kind | Notes | Linked and dated | Unnamed | Unsourced figure | Future year | Thin |
 |---|---|---|---|---|---|---|
-| award | 728 | 21 | 0 | 0 | 0 | 0 |
+| award | 732 | 25 | 0 | 0 | 0 | 0 |
 | chapter | 227 | 5 | 0 | 0 | 0 | 0 |
 | guide | 352 | 31 | 0 | 0 | 0 | 0 |
 | model | 377 | 6 | 0 | 0 | 0 | 0 |

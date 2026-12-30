@@ -3,8 +3,9 @@
    exactly as he wrote them; every section is there and its scene plays once it is scrolled to; each walk-through shows
    the frame of the step being read; nothing runs off the side; every link is a finger tall and every word, the
    drawings' words included, is 12px or more; every loss names a source with a link; calm motion shows every scene's
-   last frame at once; a link to a section opens there; the menu's door reaches /MOTRUS at every width; and Ground's
-   first screen never fetches either page.
+   last frame at once; a link to a section opens there; the menu's door reaches /MOTRUS at every width; the defenses
+   open the room that rehearses them, which offers the page's first rule in the same words; and Ground's first screen
+   never fetches either page.
      node scripts/serve-dist.mjs 5189 &   then   node probe-motrus.mjs [base] */
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -193,6 +194,44 @@ for (const [w, h] of [[1440, 900], [900, 800], [390, 844]]) {
   await p.waitForTimeout(800);
   const went = await p.evaluate(() => ({ path: location.pathname, h1: document.querySelector('h1')?.textContent.trim() }));
   ok(went.path === '/MOTRUS' && went.h1 === 'MOTRUS', w + ': the door opens the page (' + JSON.stringify(went) + ')');
+  await ctx.close();
+}
+
+/* ---------- the defenses open the room that rehearses them ---------- */
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  const { ctx, p } = await open(w, h, '/MOTRUS', 'calm');
+  await p.waitForTimeout(1200);
+  const door = await p.evaluate(() => {
+    const a = document.querySelector('#holds a.df-room'); if (!a) return null;
+    const r = a.getBoundingClientRect();
+    return { text: a.textContent.trim(), href: a.getAttribute('href'), h: Math.round(r.height), font: parseFloat(getComputedStyle(a).fontSize), first: document.querySelector('#holds .df-d')?.textContent.trim() || '' };
+  });
+  ok(!!door && door.text === 'Rehearse the eight: The Count That Locks' && door.href === '/#/room/sim-motrus-count-that-locks' && door.h >= 44 && door.font >= 12, w + ': the defenses lead to the room that rehearses them (' + JSON.stringify(door && { ...door, first: undefined }) + ')');
+  if (door) {
+    const a = p.locator('#holds a.df-room');
+    await a.scrollIntoViewIfNeeded();
+    await (w < 600 ? a.tap() : a.click());
+    await p.waitForURL(/#\/room\/sim-motrus-count-that-locks$/, { timeout: 10000 }).catch(() => {});
+    await p.waitForTimeout(2500);
+    const brief = await p.evaluate(() => ({ hash: location.hash, title: [...document.querySelectorAll('h1, h2')].some((e) => (e.getAttribute('aria-label') || e.textContent).trim() === 'The Count That Locks'), way: !!document.querySelector('.sim-start, .sim-dock button') }));
+    ok(brief.hash === '#/room/sim-motrus-count-that-locks' && brief.title && brief.way, w + ': the room opens on its brief with a way in (' + JSON.stringify(brief) + ')');
+    const start = w < 600 ? p.locator('.sim-dock button') : p.locator('.sim-start');
+    if (await start.count()) {
+      await (w < 600 ? start.first().tap() : start.first().click()); await p.waitForTimeout(1200);
+      for (let k = 0; k < 6 && !(await p.locator('.inject.current .opt').count()); k++) {
+        const next = p.locator('.sim-next .btn'); if (!(await next.count())) break;
+        await next.scrollIntoViewIfNeeded(); await (w < 600 ? next.tap() : next.click()); await p.waitForTimeout(900);
+      }
+      const call = await p.evaluate(() => ({ strip: (document.querySelector('.sim-strip')?.innerText || '').replace(/\s+/g, ' '), opts: [...document.querySelectorAll('.inject.current .opt')].map((o) => o.textContent.replace(/\s+/g, ' ').trim()) }));
+      ok(/Inject \d+ of 16/.test(call.strip) && call.opts.length === 4, w + ': the room plays to its first decision, four answers (' + call.strip.slice(0, 60) + ')');
+      ok(!!door.first && call.opts.some((t) => t.includes(door.first)), w + ': the page\u2019s first rule is offered there in the same words');
+      /* a miss names the stronger move once, with one stop after it, though the rule is written as a full sentence */
+      const miss = p.locator('.inject.current .opt').filter({ hasNotText: door.first }).first();
+      await miss.scrollIntoViewIfNeeded(); await (w < 600 ? miss.tap() : miss.click()); await p.waitForTimeout(900);
+      const stronger = await p.evaluate(() => [...document.querySelectorAll('.inject.current .outcome .o-line')].map((l) => l.innerText).find((t) => /stronger move/i.test(t)) || '');
+      ok(stronger.includes(door.first) && !/\.\./.test(stronger), w + ': a miss names the stronger move with one stop (' + stronger.replace(/\s+/g, ' ').slice(0, 90) + ')');
+    }
+  }
   await ctx.close();
 }
 

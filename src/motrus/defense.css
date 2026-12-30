@@ -2,6 +2,8 @@
    stays true. Transform and opacity only; every loop runs only while its scene is on screen. */
 
 /* ---------- a ring of rules: attacks arrive, stop at their gate, and the centre holds ---------- */
+/* the door into the practice room, under the lede */
+.df-room { margin: 8px 0 0; }
 /* the shield in the middle, its rules on either side, each facing its own gate */
 .df-wing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px) minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); align-items: center; margin-top: 44px; }
 .df-fig { margin: 0; }

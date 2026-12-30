@@ -112,7 +112,8 @@ export function DrillPlayer({
             {!opt.isBest && best && (
               <div className="o-line">
                 <span className="label">The stronger move</span>
-                <strong>{best.label}.</strong> {best.outcome}
+                {/* a label written as a full sentence already ends in its own stop; the rest get one */}
+                <strong>{/[.!?]$/.test(best.label.trim()) ? best.label : best.label + '.'}</strong> {best.outcome}
               </div>
             )}
             <div className="o-line">
