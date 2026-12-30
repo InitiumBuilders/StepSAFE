@@ -1447,6 +1447,48 @@ it builds on, with its progress, is `docs/moves/2026-11-04-launch-review.md`.
   - Retargeting the one queued ticket to the newest frozen build, before shipping it, turned two gates into one:
     the ticket came up a minute later and the release covers parts one to six.
 
+- 2026-12-30, 02:05 CST: a new room in The Practice, The Count That Locks (sim-motrus-count-that-locks, on THE
+  HONEST GRAPH), built on his word to keep building StepSAFE. It is idea 3 of docs/moves/2026-12-06-motrus-moves.md:
+  SoundMind Team Eleven convenes a MOTRUS on Tarnwell, an invented payments network of fourteen organizations, and
+  the eight attacks from "Built To Hold Under Pressure" arrive as events. Each decision asks which rule holds it.
+  The strongest answer is the page's own rule, read from src/motrus/defense-copy.ts when the site builds, so the two
+  cannot drift apart. Each rule is the strongest answer once; each decision also offers one other rule (it scores 0)
+  and two moves made under pressure (below 0). Sixteen events, eight decisions, counsel from six seats, and four
+  awards (Keeper of the Count, Shown Over Said, The Terms Held Still, Five Or More), each source read that day: RePEc
+  for Fischbacher, Gächter and Fehr 2001, The Record on Ronin, the FBI's notice and NCC Group on Bybit, and ResDAC on
+  the CMS cell-size rule. /MOTRUS links its eight defenses to the room ("Rehearse the eight"). probe-motrus-room.mts
+  holds the room to the page; probe-motrus.mjs follows the link at 1440 and 390 into the first decision, and checks
+  that a miss names the stronger move with one stop after it.
+  - Found before it shipped: the strongest answer was the first option at all eight decisions; the order is now
+    mixed (c a d b c b d a). And the decision player added a period after the stronger move even when the answer
+    already ended in one, so 72 answers in other rooms showed two on a miss. DrillPlayer.tsx adds one only when the
+    answer has none.
+  - Live: commit ff836aa, build 2b1e3a3575b3 (digest 60c02b9e207c4a5c), 101 of 101 files the same on the live site.
+    Public copy 1df5985.
+  - The gate: queued 02:10 on the frozen copy C:\Users\Initi\stepsafe-gate1230 (detached at ff836aa, port 5219),
+    exclusive, through the kit's release/gate1230-ticket.sh, which ends with release/rerun-failed.sh.
+- Start here (next session, written 2026-12-30). The last release is v2026.12.06.2. Live since then: the room above.
+  Next, strongest first:
+  1. If v2026.12.30 is not out yet: read the kit's release/gate-2b1e3a3575b3.log. On green, run
+     bash scripts/mirror.sh --release --gate <that log>, check the Release workflow on GitHub, then remove the
+     stepsafe-gate1230 worktree.
+  2. MOTRUS, when he chooses: five ideas wait in docs/moves/2026-12-06-motrus-moves.md (idea 3 is now the room).
+     Each waits for his yes, and its names, thresholds and projects are his.
+  3. The strongest answer sits second in 64 of the other 104 room decisions and fourth in none, and second in 95
+     of the 159 decisions inside Steps. A learner who notices can score without reading. Spreading the order is a
+     content edit with a probe behind it; his call.
+  4. Carried over: PKCE and Credible Neutrality reachable only from the glossary; 36 near other names, 326 found
+     nowhere and 123 related links to no entry; the voice debt; picomatch, Vite 8, Models on his phone, a fresh visual
+     survey, and his choices from the earlier lists.
+- Reflections from 2026-12-30:
+  - Answers written in order keep their order. All eight strongest answers sat first until the room was played in
+    the pane. Print where the strongest answer sits in every decision before a room ships.
+  - New content can take a form the old content did not have. Full-sentence answers met a line that added its own
+    period; the same fault had shown on every miss at 72 answers in other rooms. Read the screen where new words
+    land, on a miss as well as a hit.
+  - The pane returned the same picture after a reload while the page measured right. The pictures for the review came
+    from Playwright under the lock. When a picture and a measurement disagree, measure again before believing either.
+
 ## The move
 
 Nothing StepSAFE teaches, and nothing a project tells it, should rest on its word alone. Two halves, one rule:
